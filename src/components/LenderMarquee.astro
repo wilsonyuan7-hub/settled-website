@@ -1,0 +1,127 @@
+---
+// NAB is intentionally excluded from the marquee — its asset uses a baked
+// dark canvas that doesn't render cleanly under the monochrome filter.
+// It's still called out by name in the supporting line below.
+const lenders = [
+  { name: "Commonwealth Bank", file: "CommonwealthBank.png" },
+  { name: "Westpac", file: "Westpac.png" },
+  { name: "ANZ", file: "ANZ.png" },
+  { name: "Macquarie Bank", file: "MacquarieBank.png" },
+  { name: "ING", file: "ING.png" },
+  { name: "Bankwest", file: "Bankwest.png" },
+  { name: "St.George", file: "StGeorge.png" },
+  { name: "Suncorp", file: "Suncorp.png" },
+  { name: "BOQ", file: "BOQ.png" },
+  { name: "BankSA", file: "BankSA.png" },
+  { name: "Bank of Melbourne", file: "BankMelb.png" },
+  { name: "Bank of Sydney", file: "BankSydney.png" },
+  { name: "Adelaide Bank", file: "AdelaideBank.png" },
+  { name: "Pepper Money", file: "Pepper.png" },
+  { name: "AMP", file: "AMP.png" },
+  { name: "Heritage", file: "Heritage.png" },
+  { name: "Beyond Bank", file: "BeyondBank.png" },
+  { name: "Liberty", file: "Liberty.png" },
+  { name: "Resimac", file: "Resimac.png" },
+  { name: "Judo Bank", file: "Judobank.png" },
+  { name: "ME Bank", file: "ME.png" },
+  { name: "Newcastle Permanent", file: "NewcastlePermanent.png" },
+  { name: "MyState", file: "MyState.png" },
+  { name: "Bluestone", file: "BlueStone.png" },
+  { name: "La Trobe Financial", file: "Latrobe.png" },
+  { name: "IMB Bank", file: "IMBBank.png" },
+  { name: "Virgin Money", file: "Virgin.png" },
+  { name: "Latitude", file: "Latitudepng.png" },
+  { name: "Citi", file: "Citi.png" },
+  { name: "Teachers Mutual Bank", file: "Teachers.png" },
+];
+
+// Duplicate the array so the marquee loops seamlessly
+const items = [...lenders, ...lenders];
+---
+
+<section class="py-10 md:py-14 border-y border-[var(--color-border)] bg-[var(--color-stone)]">
+  <div class="container-page">
+    <p class="text-center text-[11.5px] uppercase tracking-[0.18em] text-[var(--color-muted-fg)] font-semibold">
+      Wired into the lenders Australian brokers actually use
+    </p>
+  </div>
+
+  <div class="marquee-mask mt-6 md:mt-9 overflow-hidden">
+    <div class="marquee-track">
+      {items.map((l, i) => (
+        <span
+          class="lender-logo inline-flex items-center justify-center shrink-0"
+          aria-label={l.name}
+          title={l.name}
+          aria-hidden={i >= lenders.length ? "true" : undefined}
+        >
+          <img
+            src={`/lenders/${l.file}`}
+            alt={i < lenders.length ? l.name : ""}
+            loading="lazy"
+            decoding="async"
+            width="160"
+            height="40"
+          />
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="container-page mt-6">
+    <p class="text-center text-[12px] text-[var(--color-muted-fg-2)]">
+      The Big 4 — CBA, Westpac, ANZ, NAB — plus 30+ AU lenders. AFG · Connective · LMG · Loan Market · Choice — all major aggregator panels supported.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Tighter gap on mobile — global is 64px which feels overkill at 390px wide */
+  @media (max-width: 767px) {
+    :global(.marquee-track) {
+      gap: 28px !important;
+    }
+  }
+
+  .lender-logo img {
+    height: 36px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    /* Solid charcoal silhouette — strips colour, then darkens.
+       Each logo lands as a single-tone shape so the row reads as one
+       calm strip rather than a parade of brand colours. */
+    filter: grayscale(100%) brightness(0) contrast(1);
+    opacity: 0.55;
+    transition: opacity 220ms ease;
+  }
+  @media (max-width: 767px) {
+    .lender-logo img {
+      height: 28px;
+      max-width: 120px;
+    }
+    .lender-logo img[src*="MacquarieBank"],
+    .lender-logo img[src*="StGeorge"],
+    .lender-logo img[src*="BankSydney"] {
+      height: 24px;
+    }
+    .lender-logo img[src*="Bankwest"],
+    .lender-logo img[src*="BeyondBank"] {
+      height: 22px;
+    }
+  }
+  .lender-logo:hover img {
+    opacity: 1;
+  }
+  /* A few logos sit visually heavier than others — trim them so the
+     row keeps a consistent optical weight. */
+  .lender-logo img[src*="MacquarieBank"],
+  .lender-logo img[src*="StGeorge"],
+  .lender-logo img[src*="BankSydney"] {
+    height: 32px;
+  }
+  .lender-logo img[src*="Bankwest"],
+  .lender-logo img[src*="BeyondBank"] {
+    height: 30px;
+  }
+</style>

@@ -1,0 +1,214 @@
+---
+const tabs = ["Activity", "Inbox", "Docs", "BID", "Lenders"];
+
+const agentEvents = [
+  {
+    agent: "Comms",
+    tone: "teal",
+    initial: "C",
+    when: "now",
+    title: "Drafted SMS for Sarah Chen",
+    sub: "Conditional approval — Macquarie 6.04%",
+    cta: "Approve & send",
+  },
+  {
+    agent: "Intake",
+    tone: "amber",
+    initial: "I",
+    when: "2m",
+    title: "Qualified 3 new leads",
+    sub: "From Facebook ads campaign · auto-routed",
+  },
+  {
+    agent: "BID",
+    tone: "indigo",
+    initial: "B",
+    when: "8m",
+    title: "Drafted reasoning record",
+    sub: "4 lenders compared · 14 evidence items linked",
+    cta: "Review & sign",
+  },
+];
+
+const lenders = [
+  { name: "Macquarie Basic", rate: "6.04%", score: 96, top: true },
+  { name: "ING Mortgage Simplifier", rate: "6.08%", score: 91 },
+  { name: "CBA Wealth Package", rate: "6.14%", score: 84 },
+];
+
+const docs = [
+  { label: "2 payslips · Aug, Sep", state: "done" },
+  { label: "Driver licence · ID", state: "done" },
+  { label: "6mo bank statements", state: "done" },
+  { label: "Current loan statement", state: "done" },
+  { label: "Property valuation", state: "wait" },
+];
+
+const toneClass = (t: string) =>
+  t === "teal"
+    ? "from-[oklch(0.7_0.12_165)] to-[oklch(0.45_0.09_165)]"
+    : t === "amber"
+      ? "from-[oklch(0.78_0.12_70)] to-[oklch(0.5_0.12_60)]"
+      : t === "indigo"
+        ? "from-[oklch(0.7_0.13_270)] to-[oklch(0.42_0.12_270)]"
+        : t === "rose"
+          ? "from-[oklch(0.75_0.12_25)] to-[oklch(0.5_0.13_30)]"
+          : "from-[oklch(0.85_0.01_80)] to-[oklch(0.5_0.01_80)]";
+---
+
+<div class="bg-[var(--color-background)] p-3 md:p-4">
+  {/* Deal header */}
+  <div class="flex items-start justify-between gap-4">
+    <div class="min-w-0">
+      <p class="text-[11px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">
+        Deal · SC-2026-001
+      </p>
+      <h3
+        class="text-[20px] md:text-[22px] mt-1 font-medium tracking-tight"
+        style="font-family: var(--font-display);"
+      >
+        Sarah Chen — Refinance
+      </h3>
+      <p class="text-[12.5px] text-[var(--color-muted-fg)] mt-0.5 truncate">
+        $640,000 · ANZ → Macquarie · Wilson Yuan + Sarah Chen
+      </p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="pill pill-teal">Submitted</span>
+    </div>
+  </div>
+
+  {/* Tabs */}
+  <div class="mt-4 flex items-center gap-1 border-b border-[var(--color-border)] overflow-x-auto -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {tabs.map((t, i) => (
+      <button
+        type="button"
+        class={`px-2.5 md:px-3 py-2 text-[11.5px] md:text-[12.5px] font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
+          i === 0
+            ? "border-[var(--color-foreground)] text-[var(--color-foreground)]"
+            : "border-transparent text-[var(--color-muted-fg)] hover:text-[var(--color-foreground)]"
+        }`}
+      >
+        {t}
+        {i === 1 && (
+          <span class="ml-1.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--color-primary-soft)] text-[var(--color-primary-ink)] text-[10px] font-semibold tabular">
+            3
+          </span>
+        )}
+        {i === 3 && (
+          <span class="ml-1.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full bg-[oklch(0.945_0.04_80)] text-[oklch(0.55_0.12_65)] text-[10px] font-semibold tabular">
+            !
+          </span>
+        )}
+      </button>
+    ))}
+  </div>
+
+  {/* Two-column body — mobile collapses to single column with truncated feed */}
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-3">
+    {/* Activity feed */}
+    <div class="card-flat overflow-hidden">
+      <div class="px-4 py-2.5 flex items-center justify-between border-b border-[var(--color-border)]">
+        <p class="text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">
+          Today
+        </p>
+        <span class="text-[10.5px] text-[var(--color-muted-fg)] tabular">4 agent actions</span>
+      </div>
+      <div class="divide-y divide-[var(--color-border)]">
+        {agentEvents.map((e, i) => (
+          <div class={`p-2.5 ${i === 0 ? "bg-[var(--color-primary-soft)]/50" : ""} ${i >= 2 ? "hidden md:block" : ""}`}>
+            <div class="flex items-start gap-3">
+              <span
+                class={`inline-flex w-7 h-7 items-center justify-center rounded-md bg-gradient-to-br ${toneClass(e.tone)} text-white text-[12px] font-semibold flex-shrink-0`}
+                style="font-family: var(--font-display);"
+                aria-hidden="true"
+              >
+                {e.initial}
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-baseline gap-2">
+                  <p class="text-[13px] font-medium truncate">
+                    <span class="text-[var(--color-foreground)]">{e.agent} agent</span>
+                    <span class="text-[var(--color-muted-fg)] font-normal"> · {e.title}</span>
+                  </p>
+                </div>
+                <p class="text-[11.5px] text-[var(--color-muted-fg)] mt-0.5 truncate">{e.sub}</p>
+                {e.cta && (
+                  <div class="mt-2 flex items-center gap-2">
+                    <button class="btn btn-xs btn-teal" style="height: 26px; padding: 0 10px; font-size: 11.5px; border-radius: 6px;">
+                      {e.cta}
+                    </button>
+                    <button class="text-[11.5px] text-[var(--color-muted-fg)] hover:text-[var(--color-foreground)]">
+                      Edit
+                    </button>
+                  </div>
+                )}
+              </div>
+              <span class="text-[10.5px] text-[var(--color-muted-fg)] tabular shrink-0">{e.when}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Right column: lender match + docs — hidden on mobile to keep hero compact */}
+    <div class="hidden md:block space-y-3">
+      <div class="card-flat overflow-hidden">
+        <div class="px-3 py-2.5 flex items-center justify-between border-b border-[var(--color-border)]">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">
+            Lender match
+          </p>
+          <span class="text-[10.5px] text-[var(--color-primary)] font-medium">4 of 32</span>
+        </div>
+        <div class="divide-y divide-[var(--color-border)]">
+          {lenders.map((l) => (
+            <div class={`p-2.5 flex items-center justify-between ${l.top ? "bg-[var(--color-primary-soft)]/40" : ""}`}>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-medium truncate">{l.name}</p>
+                <div class="mt-1 h-1 rounded-full bg-[var(--color-stone)] overflow-hidden">
+                  <div
+                    class={`h-full ${l.top ? "bg-[var(--color-primary)]" : "bg-[var(--color-muted-fg-2)]"}`}
+                    style={`width: ${l.score}%`}
+                  ></div>
+                </div>
+              </div>
+              <div class="text-right ml-3 shrink-0">
+                <p class={`text-[12.5px] font-semibold tabular ${l.top ? "text-[var(--color-primary-ink)]" : "text-[var(--color-foreground)]"}`}>
+                  {l.rate}
+                </p>
+                <p class="text-[10px] text-[var(--color-muted-fg)] tabular">{l.score}/100</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card-flat overflow-hidden">
+        <div class="px-3 py-2.5 flex items-center justify-between border-b border-[var(--color-border)]">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">
+            Docs
+          </p>
+          <span class="text-[10.5px] text-[var(--color-muted-fg)] tabular">4 of 6</span>
+        </div>
+        <ul class="p-2.5 space-y-1.5">
+          {docs.map((d) => (
+            <li class="flex items-center gap-2 text-[11.5px]">
+              {d.state === "done" ? (
+                <span class="inline-flex w-3.5 h-3.5 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shrink-0">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                    <path d="M2 5l1.5 1.5L7 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              ) : (
+                <span class="inline-block w-3.5 h-3.5 rounded-full border border-[var(--color-amber)] bg-[oklch(0.945_0.04_80)] shrink-0"></span>
+              )}
+              <span class={d.state === "done" ? "text-[var(--color-foreground)]" : "text-[var(--color-muted-fg)]"}>
+                {d.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

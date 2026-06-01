@@ -1,0 +1,155 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+import AutomationCard from "../../components/AutomationCard.astro";
+
+const dealWorkflows = [
+  { title: "Welcome SMS", channel: "SMS · new lead", description: "Warm intro from you. Drafted ready to send.", on: true, icon: "wave", stat: "On by default · 38% reply rate" },
+  { title: "24h no reply", channel: "Task · 24h", description: "Drops a personal task in your queue. Draft ready.", on: true, icon: "clock" },
+  { title: "3-day no reply", channel: "Email · 3 days", description: "Friendly second touch under your name.", on: true, icon: "phone-off" },
+  { title: "Cold lead nudge", channel: "Task · 7 days", description: "\"Are you still looking?\" Saves more leads than you'd think.", on: false, icon: "snowflake" },
+  { title: "Online enquiry ack", channel: "Email · immediately", description: "Auto-ack so the lead knows you're human.", on: true, icon: "mail" },
+  { title: "Docs overdue", channel: "Email · 48h after request", description: "Polite chase, signed by your assistant.", on: true, icon: "file" },
+  { title: "Conditional approval", channel: "SMS + Email · stage change", description: "Congrats SMS now. Checklist email in 7 days.", on: true, icon: "check" },
+  { title: "Approval expiring", channel: "Task · 14 days before", description: "Surfaces approvals so you can call before they lapse.", on: false, icon: "alert" },
+  { title: "Settlement day", channel: "Email · settlement day", description: "Warm thank-you under your name. Earns referrals.", on: true, icon: "home" },
+  { title: "Referral ask", channel: "Email · 14 days post-settle", description: "Soft, personal ask while the experience is fresh.", on: false, icon: "handshake" },
+];
+
+const campaigns = [
+  { title: "Birthday", channel: "Email · annual", description: "Genuine birthday note. No sales subtext.", on: true, icon: "cake" },
+  { title: "Fixed rate expiring", channel: "Email · 90 days before", description: "Catches refis before someone else does.", on: true, icon: "calendar-clock" },
+  { title: "Annual rate review", channel: "Email · annual", description: "Quiet BID check-in for every client.", on: false, icon: "chart" },
+  { title: "Clawback alert", channel: "Task · broker only", description: "Watches discharge timelines. Never touches the client.", on: true, icon: "shield" },
+  { title: "RBA rate change", channel: "Email broadcast · manual", description: "Personalised emails with each client's loan and lender.", on: true, icon: "trending-down" },
+  { title: "Christmas card", channel: "Email · scheduled 20 Dec", description: "Genuine note in your voice. Repeats yearly.", on: true, icon: "gift" },
+];
+---
+
+<Base
+  title="Automations — Settled"
+  description="16 broker automations out of the box. Toggle on what you want. Nothing sends without your approval."
+>
+  <PageHero
+    eyebrow="Automations"
+    title="16 automations. Nothing sends without you."
+    sub="Welcome SMSes. Cold lead nudges. Conditional-approval congrats. RBA rate alerts. Christmas. Toggle on what you want — every draft lands in Tasks for your approval first."
+    source="page-automations"
+    kitten={{
+      src: "/mascot/kitten-purring.png",
+      width: 943,
+      height: 486,
+      style: "right: 48px; bottom: 28px; width: 260px; height: auto; transform-origin: bottom center; animation-delay: 0.8s;",
+    }}
+  />
+
+  <Section>
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <p class="eyebrow">Deal automations</p>
+        <h2 class="h-display-md mt-2">Fire as deals move.</h2>
+      </div>
+      <span class="pill pill-teal hidden md:inline-flex">10 automations</span>
+    </div>
+    <div class="swipe-row sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3">
+      {dealWorkflows.map((w) => (
+        <AutomationCard {...w} />
+      ))}
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="stripe"
+    source="automations-mid"
+    heading="Set this up once. Save 6 hours a week."
+    sub="The cold-lead nudge alone has saved 9 deals per quarter for our pilot brokers."
+    cta="Get early access"
+  />
+
+  <div class="lg:hidden flex justify-end px-5 pt-4 -mb-2">
+    <img
+      src="/mascot/kitten-sleeping.png"
+      alt=""
+      aria-hidden="true"
+      width="899"
+      height="755"
+      class="kitten-bob pointer-events-none select-none"
+      style="width: 84px; height: auto; transform-origin: bottom center; animation-delay: 1.1s; opacity: 0.92;"
+    />
+  </div>
+
+  <Section tone="stone">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <p class="eyebrow">Client campaigns</p>
+        <h2 class="h-display-md mt-2">Fire across your whole back book.</h2>
+      </div>
+      <span class="pill pill-teal hidden md:inline-flex">6 campaigns</span>
+    </div>
+    <div class="swipe-row sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3">
+      {campaigns.map((w) => (
+        <AutomationCard {...w} />
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-14 items-center">
+      <div>
+        <p class="eyebrow">Custom automations</p>
+        <h2 class="h-display-lg mt-4">Build your own in 60 seconds.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+          Pick a trigger. Pick actions. Preview. Save.
+        </p>
+        <ul class="mt-6 space-y-3 text-[14.5px]">
+          {[
+            "Triggers: stage, time, client action",
+            "Actions: SMS, email, task, waits",
+            "Preview against a real deal",
+          ].map((p) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-[7px] inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] flex-shrink-0"></span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card-flat p-7">
+        <p class="eyebrow">New automation · step 3 of 3</p>
+        <h3 class="text-[20px] mt-3" style="font-family: var(--font-display);">Review and save.</h3>
+        <div class="mt-5 p-4 rounded-lg bg-[var(--color-primary-soft)] text-[14px] leading-relaxed">
+          When a deal reaches <strong>Conditional approval</strong>, immediately draft a congratulations SMS and email to the client. Wait <strong>7 days</strong>, then draft a settlement checklist email. Every draft goes to <strong>Tasks</strong> for your approval before sending.
+        </div>
+        <div class="mt-5 space-y-3">
+          {[
+            { i: "1", t: "SMS draft to {client_name}", s: "Comms agent · ~1 SMS" },
+            { i: "→", t: "Wait 7 days", s: "" },
+            { i: "2", t: "Email draft to {client_name}", s: "Comms agent · settlement checklist" },
+          ].map((s) => (
+            <div class="flex items-center gap-3 p-3 rounded-md border border-[var(--color-border)]">
+              <span class="w-7 h-7 rounded-md bg-[var(--color-stone)] text-[12px] font-semibold inline-flex items-center justify-center">{s.i}</span>
+              <div class="flex-1">
+                <p class="text-[13.5px] font-medium">{s.t}</p>
+                {s.s && <p class="text-[11.5px] text-[var(--color-muted-fg)] mt-0.5">{s.s}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="mt-5 flex items-center gap-2">
+          <button class="btn btn-sm btn-secondary">Back</button>
+          <button class="btn btn-sm btn-teal flex-1">Save automation</button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="automations-block"
+    heading="See all 16 in your own workspace."
+    sub="Get on the early-access list and we'll show you Settled with one of your real deals already loaded in."
+    cta="Get early access"
+  />
+</Base>

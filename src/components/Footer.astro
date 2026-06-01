@@ -1,0 +1,61 @@
+---
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--color-border)]">
+  <div class="container-page py-16">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <Logo />
+        <p class="mt-4 text-[14px] text-[var(--color-muted-fg)] max-w-[28ch] leading-relaxed">
+          The modern CRM for Australian mortgage brokers. Built in Australia, for Australian rules, lenders and clients.
+        </p>
+        <div class="mt-5 flex items-center gap-2">
+          <span class="pill pill-soft">Built in Australia</span>
+          <span class="pill pill-soft">AU-hosted</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[var(--color-muted-fg)] font-semibold">Product</p>
+        <ul class="mt-4 space-y-2.5 text-[14px]">
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/pipeline">Pipeline</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/agents">AI agents</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/automations">Automations</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/client-portal">Client portal</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/compliance">Compliance & BID</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/product/team">Teammates</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[var(--color-muted-fg)] font-semibold">Company</p>
+        <ul class="mt-4 space-y-2.5 text-[14px]">
+          <li><a class="hover:text-[var(--color-primary)]" href="/why-settled">Why Settled</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/pricing">Pricing</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/security">Security</a></li>
+          <li><a class="hover:text-[var(--color-primary)]" href="/book-a-demo">Book a demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[var(--color-muted-fg)] font-semibold">Get early access</p>
+        <p class="mt-4 text-[14px] text-[var(--color-muted-fg)] leading-relaxed">
+          We're letting brokers in slowly. Drop your email and we'll be in touch.
+        </p>
+        <a href="#join" class="btn btn-sm btn-teal mt-4 w-full">Join the waitlist</a>
+      </div>
+    </div>
+
+    <div class="hairline mt-14"></div>
+    <div class="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-[12.5px] text-[var(--color-muted-fg)]">
+      <p>© {year} Settled. Made in Australia for Australian mortgage brokers.</p>
+      <div class="flex items-center gap-5">
+        <a class="hover:text-[var(--color-foreground)]" href="/privacy">Privacy</a>
+        <a class="hover:text-[var(--color-foreground)]" href="/terms">Terms</a>
+        <a class="hover:text-[var(--color-foreground)]" href="mailto:hello@settled.com.au">hello@settled.com.au</a>
+      </div>
+    </div>
+  </div>
+</footer>

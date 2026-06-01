@@ -1,0 +1,238 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import EmailCapture from "../components/EmailCapture.astro";
+
+const compare = [
+  {
+    cat: "Built for",
+    legacy: "Aggregator IT departments",
+    settled: "The broker actually using it",
+  },
+  {
+    cat: "Last UI refresh",
+    legacy: "When fixed-rate loans were under 4%",
+    settled: "Last week",
+  },
+  {
+    cat: "Mobile fact find",
+    legacy: "PDF emailed to client",
+    settled: "Native, mobile-first, finishable in 8 minutes",
+  },
+  {
+    cat: "Teammate seats",
+    legacy: "$$$ per seat — so you share a login",
+    settled: "Free, forever, with real attribution",
+  },
+  {
+    cat: "AI agents",
+    legacy: "\"Coming soon\" since 2023",
+    settled: "5 shipping today, drafting under your approval",
+  },
+  {
+    cat: "BID",
+    legacy: "Word doc you fill out at the end",
+    settled: "Drafted as you work, evidence pack one click",
+  },
+  {
+    cat: "RBA rate change comms",
+    legacy: "You write 142 emails by hand",
+    settled: "Personalised drafts queued for your approval in 30 seconds",
+  },
+  {
+    cat: "Implementation time",
+    legacy: "8 weeks of training and \"change management\"",
+    settled: "Open the app and start broking",
+  },
+  {
+    cat: "Pricing",
+    legacy: "Locked in 3-year contracts",
+    settled: "Month-to-month, cancel any time",
+  },
+];
+---
+
+<Base
+  title="Why Settled — Settled"
+  description="Why brokers are leaving the legacy aggregator software they were promised was just fine."
+>
+  <PageHero
+    eyebrow="Why Settled"
+    title="Most CRMs were built<br/>for dinosaurs."
+    sub="Settled is what broker software looks like when you start fresh in 2026."
+    source="page-why"
+    kitten={{
+      src: "/mascot/kitten-dino.png",
+      width: 653,
+      height: 816,
+      style: "right: 56px; bottom: 24px; width: 220px; height: auto; transform-origin: bottom center; animation-delay: 0.6s;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="text-center max-w-[640px] mx-auto mb-7 md:mb-14 relative">
+      <img
+        src="/mascot/kitten-curious.png"
+        alt=""
+        aria-hidden="true"
+        class="lg:hidden kitten-bob pointer-events-none select-none absolute"
+        style="right: -4px; top: -8px; width: 64px; height: auto; transform-origin: bottom center; animation-delay: 0.4s;"
+        width="643"
+        height="870"
+      />
+      <p class="eyebrow">Side by side</p>
+      <h2 class="h-display-md mt-3">Same job. Two very different answers.</h2>
+    </div>
+
+    <div class="relative">
+      {/* Desktop: 3-col grid where Settled column is visually elevated.
+          Mobile: stacks into two cards per row. */}
+      <div class="hidden md:grid md:grid-cols-[minmax(180px,1fr)_1.4fr_1.4fr] md:gap-x-3 lg:gap-x-4 relative">
+        {/* Header row */}
+        <div></div>
+
+        <div class="rounded-t-2xl border border-[var(--color-border)] bg-[var(--color-stone)] px-6 py-5">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[oklch(0.945_0.04_30)] text-[oklch(0.55_0.14_27)]">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-muted-fg)] font-semibold">Yesterday</p>
+              <p class="text-[15px] font-medium text-[var(--color-foreground)]">Legacy broker software</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Settled header — elevated with sage tint, sits 1rem higher */}
+        <div class="relative -mt-3 rounded-t-2xl border border-[var(--color-primary)] bg-[var(--color-primary-soft)] px-6 py-5 shadow-[0_8px_32px_-12px_rgba(15,110,86,0.28)]">
+          <div class="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-[var(--color-primary)]"></div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <path d="M2.5 7l3 3 5.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-primary)] font-semibold">Today</p>
+              <p class="text-[15px] font-semibold text-[var(--color-primary-ink)]">Settled</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Body rows */}
+        {compare.map((row, i) => {
+          const isLast = i === compare.length - 1;
+          return (
+            <>
+              <div class="flex items-center px-2 md:px-3 py-4 md:py-5 border-t border-[var(--color-border)]">
+                <span class="text-[13px] uppercase tracking-[0.12em] text-[var(--color-muted-fg)] font-semibold">
+                  {row.cat}
+                </span>
+              </div>
+              <div class={`flex items-start gap-3 px-6 py-4 md:py-5 border-x border-t border-[var(--color-border)] bg-[var(--color-card)] ${isLast ? "border-b rounded-b-2xl" : ""}`}>
+                <span class="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full bg-[oklch(0.945_0.04_30)] text-[oklch(0.55_0.14_27)] flex-shrink-0">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                    <path d="M2 2l5 5M7 2L2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="text-[14.5px] text-[var(--color-muted-fg)] leading-relaxed line-through decoration-[oklch(0.55_0.14_27/0.3)] decoration-1">
+                  {row.legacy}
+                </span>
+              </div>
+              <div class={`flex items-start gap-3 px-6 py-4 md:py-5 border-x border-t border-[var(--color-primary)] bg-[var(--color-primary-soft)]/40 ${isLast ? "border-b rounded-b-2xl" : ""}`}>
+                <span class="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full bg-[var(--color-primary)] text-white flex-shrink-0">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                    <path d="M2 4.5l1.6 1.6L7 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="text-[14.5px] text-[var(--color-foreground)] leading-relaxed font-medium">
+                  {row.settled}
+                </span>
+              </div>
+            </>
+          );
+        })}
+      </div>
+
+      {/* Mobile: each row stacks as a labeled pair */}
+      <div class="md:hidden space-y-6">
+        {compare.map((row) => (
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold mb-2">
+              {row.cat}
+            </p>
+            <div class="card-flat p-4 mb-2">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full bg-[oklch(0.945_0.04_30)] text-[oklch(0.55_0.14_27)] flex-shrink-0">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                    <path d="M2 2l5 5M7 2L2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">Legacy</p>
+                  <p class="text-[14px] text-[var(--color-muted-fg)] mt-1 leading-relaxed">{row.legacy}</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-flat p-4 border-[var(--color-primary)] bg-[var(--color-primary-soft)]/50">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full bg-[var(--color-primary)] text-white flex-shrink-0">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                    <path d="M2 4.5l1.6 1.6L7 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-primary)] font-semibold">Settled</p>
+                  <p class="text-[14px] text-[var(--color-foreground)] mt-1 leading-relaxed font-medium">{row.settled}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-14 items-start">
+      <div>
+        <p class="eyebrow">Our take</p>
+        <h2 class="h-display-lg mt-3 md:mt-4">
+          Software built for the IT department doesn't help the broker.
+        </h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-3 md:mt-5 leading-relaxed">
+          Built for compliance teams and lender APIs — not the broker. The result: 11 tabs and a fact find clients won't finish.
+        </p>
+        <p class="text-[16px] text-[var(--color-foreground)] mt-3 md:mt-5 leading-relaxed">
+          Settled flips it. The broker is the user.
+        </p>
+      </div>
+      <div class="space-y-4">
+        {[
+          { t: "We're not an aggregator", d: "We don't take a slice of your commission. We don't compete for clients. We just build software you'd choose to use.", s: "No commission cut. No competing for clients." },
+          { t: "We're Australian", d: "Built in Australia, for AU lenders, AU rules, AU clients. Data hosted in Sydney. We know what an LMI premium is.", s: "Built in AU, for AU lenders. Data in Sydney." },
+          { t: "We talked to 47 brokers first", d: "Before writing a line of code. The same complaints kept coming up — we built the opposite.", s: "Before writing a line of code. We built the opposite." },
+          { t: "We don't oversell AI", d: "Five focused agents that draft real work. No \"AI-powered\" sticker on every feature. No black box.", s: "Five focused agents that draft real work. No black box." },
+        ].map((c) => (
+          <div class="card-flat p-6">
+            <h3 class="text-[17px]" style="font-family: var(--font-display);">{c.t}</h3>
+            <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+              {c.s}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="why-block"
+    heading="The CRM your brokerage actually wants to open."
+    sub="Get early access — we'll show you Settled with one of your real deals already loaded."
+    cta="Get early access"
+  />
+</Base>

@@ -1,0 +1,105 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+---
+
+<Base
+  title="Client portal — Settled"
+  description="Mobile-first fact find. Live status. Document upload from a phone camera. All under your brand."
+>
+  <PageHero
+    eyebrow="Client portal"
+    title="A 5-star client experience,<br/> every time."
+    sub="Mobile-first fact find your clients can finish on the train. Live status that doesn't need them to call. Documents in, documents out — under your brand."
+    source="page-portal"
+    kitten={{
+      src: "/mascot/kitten-peeking.png",
+      width: 752,
+      height: 543,
+      style: "right: 64px; bottom: 24px; width: 220px; height: auto; transform-origin: bottom center; animation-delay: 1.0s;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-12 items-center">
+      <div>
+        <p class="eyebrow">Mobile-first fact find</p>
+        <h2 class="h-display-lg mt-4">Finishable on a train ride.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+          Eight minute-sized screens. Auto-saves every keystroke. Finish from any device.
+        </p>
+      </div>
+      <div class="flex justify-center relative">
+        <img
+          src="/mascot/kitten.png"
+          alt=""
+          aria-hidden="true"
+          width="492"
+          height="581"
+          class="lg:hidden absolute kitten-bob pointer-events-none select-none"
+          style="left: calc(50% + 130px); bottom: 0; width: 70px; height: auto; transform-origin: bottom center; animation-delay: 0.9s; opacity: 0.95; z-index: 1;"
+        />
+        <div class="relative w-[300px] aspect-[9/19] rounded-[44px] bg-[#1A1A17] p-[10px] shadow-[0_30px_80px_-30px_rgba(20,30,28,0.4)] z-10">
+          <div class="absolute top-[10px] left-1/2 -translate-x-1/2 w-32 h-6 rounded-full bg-[#1A1A17] z-10"></div>
+          <div class="rounded-[36px] bg-[var(--color-background)] h-full overflow-hidden">
+            <div class="px-5 pt-12 pb-4 border-b border-[var(--color-border)]">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-md bg-[var(--color-primary)] inline-flex items-center justify-center text-white text-[11px] font-semibold">A</span>
+                <span class="text-[12px] font-medium">Ascend Broking</span>
+                <span class="ml-auto text-[10px] text-[var(--color-muted-fg)]">Step 4 of 8</span>
+              </div>
+              <p class="text-[10.5px] text-[var(--color-muted-fg)] mt-3 uppercase tracking-[0.12em] font-semibold">Income</p>
+              <h3 class="text-[20px] mt-1.5" style="font-family: var(--font-display);">Tell us about your work.</h3>
+            </div>
+            <div class="p-5 space-y-3.5">
+              <div>
+                <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Employer</label>
+                <div class="mt-1.5 px-3 py-2.5 rounded-md border border-[var(--color-border-strong)] text-[13.5px]">Bright Health Pty Ltd</div>
+              </div>
+              <div>
+                <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Gross income (annual)</label>
+                <div class="mt-1.5 px-3 py-2.5 rounded-md border border-[var(--color-border-strong)] text-[13.5px] tabular">$ 142,000</div>
+              </div>
+              <div>
+                <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Last two payslips</label>
+                <div class="mt-1.5 px-3 py-3 rounded-md border-2 border-dashed border-[var(--color-border-strong)] text-[12.5px] text-[var(--color-muted-fg)] text-center">Tap to upload from camera</div>
+                <p class="text-[10.5px] text-[var(--color-primary)] mt-2 flex items-center gap-1.5">
+                  <span class="agent-pulse"></span>
+                  Auto-saved a moment ago
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="stone">
+    <div class="swipe-row md:grid md:grid-cols-3 md:gap-4">
+      {[
+        { t: "Live status, every step", d: "\"Where are we up to?\" answered by the portal, not by you on a Tuesday night." },
+        { t: "Direct camera upload", d: "Payslips, IDs, contracts — straight from the camera. No scanning to PDF." },
+        { t: "Real team attribution", d: "\"Your broker: you\" / \"Your coordinator: Sarah\". Both clickable, both with photos." },
+        { t: "Whitelabel ready", d: "Your brand colours, your logo, your domain (custom plans). No Settled badge in sight." },
+        { t: "Secure messaging thread", d: "All client comms in one place. Searchable. Attributed." },
+        { t: "Resumable from any device", d: "Auto-saves every keystroke. Picks up exactly where they left off." },
+      ].map((f) => (
+        <div class="card-flat p-6">
+          <h3 class="text-[16.5px]" style="font-family: var(--font-display);">{f.t}</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">{f.d}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="portal-block"
+    heading="See the portal under your brand."
+    sub="Get on the early-access list — we'll spin up a branded portal preview with your colours and logo."
+    cta="Get early access"
+  />
+</Base>

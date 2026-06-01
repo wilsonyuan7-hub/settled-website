@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Settled — design tokens (lifted from the in-product styles.css)
+   ============================================================ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces */
+  --color-background: oklch(0.985 0.005 90);    /* warm cream #FAFAF7 */
+  --color-surface: oklch(0.985 0.005 90);
+  --color-stone: oklch(0.955 0.01 85);          /* #F1EFE8 */
+  --color-stone-2: oklch(0.93 0.012 80);
+  --color-card: oklch(1 0 0);
+
+  /* Text */
+  --color-foreground: oklch(0.18 0.01 60);      /* near-black #1A1A17 */
+  --color-muted-fg: oklch(0.5 0.008 70);
+  --color-muted-fg-2: oklch(0.62 0.008 70);
+
+  /* Brand */
+  --color-primary: oklch(0.45 0.09 165);        /* sage / teal #0F6E56 */
+  --color-primary-hover: oklch(0.36 0.085 165);
+  --color-primary-soft: oklch(0.95 0.03 165);
+  --color-primary-ink: oklch(0.28 0.07 165);
+
+  /* Accents (used sparingly) */
+  --color-amber: oklch(0.55 0.12 65);
+  --color-amber-soft: oklch(0.945 0.04 80);
+  --color-success: oklch(0.42 0.11 140);
+  --color-warning: oklch(0.45 0.1 70);
+  --color-attention: oklch(0.45 0.13 35);
+
+  /* Borders */
+  --color-border: oklch(0.92 0.008 80);
+  --color-border-strong: oklch(0.85 0.008 80);
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+html, body { margin: 0; padding: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  position: relative;
+}
+
+/* Atmospheric warm glow at the bottom of the viewport.
+   Two diffuse radial blobs — warm peach on the left, sage tint on the right —
+   blend at the bottom to give the page some quiet life without competing
+   with content. Fixed-positioned so it lingers as you scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 18% 100%,
+      oklch(0.92 0.06 45 / 0.45),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 82% 100%,
+      oklch(0.9 0.07 165 / 0.4),
+      transparent 65%
+    );
+  -webkit-mask-image: linear-gradient(to top, black 30%, transparent 100%);
+  mask-image: linear-gradient(to top, black 30%, transparent 100%);
+}
+
+/* Lift content above the glow.
+   Scoped to <main> and <footer> only — applying this to every body child
+   would put <header id="site-nav"> inside its own z-index:1 stacking
+   context, so the nav's Product dropdown could never escape above
+   later siblings (main, footer) that share the same z-index:1 layer. */
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Element resets live in @layer base so Tailwind utility classes
+   (mt-*, m-*, etc.) on those elements are not overridden by these
+   defaults. Without the layer wrap, anonymous-layer rules win against
+   any layered utility regardless of specificity. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+  }
+  p { margin: 0; }
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--color-primary-soft); color: var(--color-primary-ink); }
+}
+
+/* Slim scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: oklch(0.85 0.008 80 / 0.5);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: oklch(0.75 0.008 80 / 0.7); background-clip: padding-box; }
+
+/* Focus */
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Display / typographic helpers
+   ============================================================ */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.mono { font-family: var(--font-mono); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* H1 size scale, used at the page level.
+   Mobile: tight, fold-friendly. Desktop: identical to before via clamp upper bound. */
+.h-display-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  font-size: clamp(34px, 5.4vw, 72px);
+}
+
+.h-display-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-size: clamp(28px, 4.6vw, 56px);
+}
+
+.h-display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  font-size: clamp(22px, 2.8vw, 36px);
+}
+
+/* ============================================================
+   Mobile carousel (horizontal swipe with snap)
+   For sections with 5+ cards that would otherwise stack into a
+   2000px+ vertical wall on mobile.
+   ============================================================ */
+.swipe-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding: 16px;
+  padding: 4px 16px 16px;
+  margin: 0 -16px;
+}
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row { scrollbar-width: none; }
+.swipe-row > * {
+  flex: 0 0 78%;
+  max-width: 320px;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  /* Desktop returns to normal grid via the consumer's md:* overrides */
+  .swipe-row {
+    display: grid;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    scroll-snap-type: none;
+  }
+  .swipe-row > * {
+    flex: 1 1 auto;
+    max-width: none;
+    scroll-snap-align: none;
+  }
+}
+
+/* Subtle "swipe →" hint after the last card in a mobile carousel */
+.swipe-row::after {
+  content: "";
+  flex: 0 0 4px;
+}
+
+/* ============================================================
+   Pills & buttons (component shorthands)
+   ============================================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-muted-fg);
+  background: transparent;
+  white-space: nowrap;
+}
+.pill-soft {
+  background: var(--color-stone);
+  color: var(--color-foreground);
+  border-color: transparent;
+}
+.pill-teal {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  border-color: transparent;
+}
+.pill-solid-teal {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 100ms ease;
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-foreground); color: white; }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-teal { background: var(--color-primary); color: white; }
+.btn-teal:hover { background: var(--color-primary-hover); }
+.btn-secondary {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border-strong);
+}
+.btn-secondary:hover { background: var(--color-stone); }
+.btn-ghost { background: transparent; color: var(--color-muted-fg); }
+.btn-ghost:hover { background: var(--color-stone); color: var(--color-foreground); }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 13.5px; border-radius: 6px; }
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.container-page {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 32px; }
+}
+
+.hairline { height: 1px; background: var(--color-border); width: 100%; }
+
+.card-flat {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Subtle dotted grid for "tech" sections */
+.grid-bg {
+  background-image:
+    radial-gradient(oklch(0.85 0.008 80 / 0.4) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Apply the same blended dot texture to every <section> by default,
+   so the hero feel carries through the whole page. Dark sections opt
+   out via .no-dots. Painted as a plain background-image (no pseudo,
+   no stacking context) so it never interferes with overlay menus. */
+section:not(.no-dots) {
+  background-image:
+    radial-gradient(oklch(0.85 0.008 80 / 0.4) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fade-in-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.agent-pulse {
+  position: relative;
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  display: inline-block;
+}
+.agent-pulse::after {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: 999px;
+  border: 1px solid var(--color-primary);
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, oklch(0.95 0.03 165 / 0.6) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Marquee for lender / aggregator logos */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Slow vertical drift for hero device mockups */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* Settled mascot — gentle bob to give the kitten a little life */
+@keyframes kitten-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-4px) rotate(0deg); }
+}
+.kitten-bob {
+  animation: kitten-bob 4.5s ease-in-out infinite both;
+  filter: drop-shadow(0 6px 14px rgba(20, 30, 28, 0.12));
+}
+
+/* Gold sparkle + halo around the hero CTA — prominent, alive, premium */
+.cta-sparkle {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Constant pulsing gold halo behind the button itself.
+   box-shadow is GPU-friendly and naturally renders behind the button
+   without any z-index gymnastics. */
+.cta-glow {
+  animation: cta-glow-pulse 3.2s ease-in-out infinite;
+}
+@keyframes cta-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 22px 2px rgba(244, 207, 113, 0.35),
+      0 0 6px 0 rgba(255, 235, 178, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 40px 8px rgba(244, 207, 113, 0.65),
+      0 0 14px 1px rgba(255, 235, 178, 0.45);
+  }
+}
+
+/* 4-point star sparkles dotted around the button perimeter.
+   Bigger, brighter, more saturated than v1 — and a stronger
+   double drop-shadow gives them a real "glint" feel. */
+.cta-spark {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(135deg, #fff5cc 0%, #f3cf68 50%, #b9892f 100%);
+  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+  filter:
+    drop-shadow(0 0 8px rgba(244, 207, 113, 0.85))
+    drop-shadow(0 0 2px rgba(255, 245, 204, 0.95));
+  opacity: 0;
+  transform: scale(0) rotate(0deg);
+  animation: cta-spark-twinkle 4.5s ease-in-out infinite;
+}
+.cta-spark-1 { top: -10px;   left: 10%;   width: 14px; height: 14px; animation-delay: 0s;   }
+.cta-spark-2 { bottom: -8px; right: 16%;  width: 12px; height: 12px; animation-delay: 0.9s; }
+.cta-spark-3 { top: 28%;     right: -12px; width: 16px; height: 16px; animation-delay: 1.8s; }
+.cta-spark-4 { bottom: -10px; left: 30%;  width: 10px; height: 10px; animation-delay: 2.7s; }
+.cta-spark-5 { top: 36%;     left: -10px; width: 11px; height: 11px; animation-delay: 3.5s; }
+
+@keyframes cta-spark-twinkle {
+  0%       { opacity: 0;    transform: scale(0)    rotate(0deg);  }
+  10%      { opacity: 1;    transform: scale(1)    rotate(25deg); }
+  22%      { opacity: 0.9;  transform: scale(1.5)  rotate(60deg); }
+  35%      { opacity: 0;    transform: scale(0)    rotate(85deg); }
+  100%     { opacity: 0;    transform: scale(0)    rotate(85deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-spark { animation: none; opacity: 0; }
+  .cta-glow  { animation: none; }
+}

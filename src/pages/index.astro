@@ -1,0 +1,1060 @@
+---
+import Base from "../layouts/Base.astro";
+import EmailCapture from "../components/EmailCapture.astro";
+import BrowserFrame from "../components/BrowserFrame.astro";
+import DealCommandCenter from "../components/DealCommandCenter.astro";
+import AgentTile from "../components/AgentTile.astro";
+import AutomationCard from "../components/AutomationCard.astro";
+import ChatPreview from "../components/ChatPreview.astro";
+import LenderMarquee from "../components/LenderMarquee.astro";
+---
+
+<Base
+  title="Settled — the modern CRM for Australian mortgage brokers"
+  description="Run your broking practice from one calm, fast workspace. Pipeline, lender matching, AI agents that draft client comms, compliance — built for Australia."
+>
+  {/* ============================================================
+       HERO
+       ============================================================ */}
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 grid-bg opacity-60 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-40 -right-32 w-[640px] h-[640px] rounded-full bg-[var(--color-primary-soft)] opacity-50 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container-page relative pt-6 md:pt-14 pb-10 md:pb-14">
+      {/* MOBILE HERO — title + sub above, product card with cheerleader
+          kitten in the middle, CTA below. Hidden on lg+. */}
+      <div class="lg:hidden">
+        {/* Compact headline */}
+        <h1 class="text-[44px] leading-[1.0] tracking-[-0.025em] font-medium" style="font-family: var(--font-display);">
+          Get more deals.<br/>
+          <span class="italic" style="color: var(--color-primary);">Settled.</span>
+        </h1>
+
+        {/* Sub */}
+        <p class="mt-4 text-[15.5px] text-[var(--color-muted-fg)] leading-relaxed">
+          Pipeline, AI agents, automations and compliance, built for Australian brokers.
+        </p>
+
+        {/* Product card — compact mobile-tuned Deal Command Centre.
+            Kitten cheers from front-bottom-right. */}
+        <div class="relative mt-7 mb-12">
+          {/* "3 drafts waiting on you" pill — top-right corner */}
+          <div class="absolute -top-3 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[var(--color-border)] shadow-[0_8px_20px_-8px_rgba(20,30,28,0.18)]">
+            <span class="agent-pulse"></span>
+            <span class="text-[11px] font-medium">3 drafts waiting on you</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white border border-[var(--color-border)] shadow-[0_30px_60px_-30px_rgba(20,30,28,0.20),_0_4px_12px_-4px_rgba(20,30,28,0.06)]">
+            {/* Browser chrome */}
+            <div class="flex items-center gap-1.5 px-3 h-8 border-b border-[var(--color-border)] bg-[var(--color-stone)]">
+              <span class="w-2 h-2 rounded-full bg-[#E5524C]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#F0B428]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#46C75A]"></span>
+              <div class="ml-2 flex-1 flex justify-center">
+                <span class="text-[10px] mono px-2 py-0.5 rounded bg-white text-[var(--color-muted-fg)] border border-[var(--color-border)]">
+                  app.settled.com.au
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4">
+              {/* Deal header */}
+              <p class="text-[10px] uppercase tracking-[0.14em] text-[var(--color-muted-fg)] font-semibold">
+                Deal · SC-2026-001
+              </p>
+              <div class="flex items-start justify-between gap-2 mt-1">
+                <h3 class="text-[18px] font-medium tracking-tight" style="font-family: var(--font-display);">
+                  Sarah Chen — Refinance
+                </h3>
+                <span class="pill pill-teal shrink-0" style="height: 20px; padding: 0 8px; font-size: 10px;">Submitted</span>
+              </div>
+              <p class="text-[11.5px] text-[var(--color-muted-fg)] mt-0.5">
+                $640,000 · ANZ → Macquarie
+              </p>
+
+              {/* Activity feed */}
+              <div class="mt-4 space-y-2">
+                <div class="rounded-lg p-2.5 bg-[var(--color-primary-soft)]/60 border border-[var(--color-primary)]/15">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex w-7 h-7 items-center justify-center rounded-md bg-gradient-to-br from-[oklch(0.7_0.12_165)] to-[oklch(0.45_0.09_165)] text-white text-[12px] font-semibold flex-shrink-0" style="font-family: var(--font-display);">C</span>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[12px] truncate">
+                        <span class="font-medium text-[var(--color-foreground)]">Comms agent</span>
+                        <span class="text-[var(--color-muted-fg)]"> · drafted SMS</span>
+                      </p>
+                      <p class="text-[10.5px] text-[var(--color-muted-fg)] mt-0.5 truncate">
+                        Conditional approval — Macquarie 6.04%
+                      </p>
+                      <div class="mt-1.5 flex items-center gap-2">
+                        <button type="button" class="inline-flex items-center justify-center h-[24px] px-2.5 rounded-md bg-[var(--color-primary)] text-white text-[10.5px] font-medium">
+                          Approve &amp; send
+                        </button>
+                        <button type="button" class="text-[10.5px] text-[var(--color-muted-fg)]">Edit</button>
+                      </div>
+                    </div>
+                    <span class="text-[10px] text-[var(--color-muted-fg)] tabular shrink-0">now</span>
+                  </div>
+                </div>
+
+                <div class="rounded-lg p-2.5">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex w-7 h-7 items-center justify-center rounded-md bg-gradient-to-br from-[oklch(0.78_0.12_70)] to-[oklch(0.5_0.12_60)] text-white text-[12px] font-semibold flex-shrink-0" style="font-family: var(--font-display);">I</span>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[12px] truncate">
+                        <span class="font-medium text-[var(--color-foreground)]">Intake agent</span>
+                        <span class="text-[var(--color-muted-fg)]"> · qualified 3 leads</span>
+                      </p>
+                      <p class="text-[10.5px] text-[var(--color-muted-fg)] mt-0.5 truncate">
+                        From Facebook ads, auto-routed
+                      </p>
+                    </div>
+                    <span class="text-[10px] text-[var(--color-muted-fg)] tabular shrink-0">2m</span>
+                  </div>
+                </div>
+
+                <div class="rounded-lg p-2.5">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex w-7 h-7 items-center justify-center rounded-md bg-gradient-to-br from-[oklch(0.7_0.13_270)] to-[oklch(0.42_0.12_270)] text-white text-[12px] font-semibold flex-shrink-0" style="font-family: var(--font-display);">B</span>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[12px] truncate">
+                        <span class="font-medium text-[var(--color-foreground)]">BID agent</span>
+                        <span class="text-[var(--color-muted-fg)]"> · drafted reasoning</span>
+                      </p>
+                      <p class="text-[10.5px] text-[var(--color-muted-fg)] mt-0.5 truncate">
+                        4 lenders compared · 14 evidence items
+                      </p>
+                    </div>
+                    <span class="text-[10px] text-[var(--color-muted-fg)] tabular shrink-0">8m</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Cheerleader kitten — stands in front of the bottom-right
+              corner, waving. */}
+          <img
+            src="/mascot/kitten.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute z-30 kitten-bob pointer-events-none select-none"
+            style="right: -10px; bottom: -36px; width: 96px; height: auto; transform-origin: bottom center; animation-delay: 0.8s; filter: drop-shadow(0 12px 24px rgba(20,30,28,0.18));"
+            width="492"
+            height="581"
+          />
+        </div>
+
+        {/* CTA — full-width stacked */}
+        <form
+          id="hero-mobile-form"
+          class="wl-form space-y-2"
+          data-source="hero-mobile"
+          novalidate
+        >
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="you@yourbroking.com.au"
+            autocomplete="email"
+            class="w-full h-14 px-5 rounded-xl bg-white border border-[var(--color-border-strong)] text-[16px] focus:outline-none focus:border-[var(--color-primary)] shadow-[0_2px_0_oklch(0.92_0.008_80)]"
+          />
+          <button
+            type="submit"
+            class="w-full h-14 rounded-xl bg-[var(--color-primary)] text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[var(--color-primary-hover)] transition-colors"
+          >
+            <span class="wl-cta-label">Get early access</span>
+            <span class="wl-cta-spinner hidden">…</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7h10m0 0L8 3m4 4l-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <p class="wl-msg text-[12.5px] text-[var(--color-muted-fg)] mt-1.5" aria-live="polite"></p>
+        </form>
+
+        {/* Microchecks */}
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-[var(--color-muted-fg)]">
+          <span class="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Free teammate seats
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Built for AU rules
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Bring your aggregator
+          </span>
+        </div>
+      </div>
+
+      {/* DESKTOP HERO — original two-column layout, untouched. */}
+      <div class="hidden lg:grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-10 items-center">
+        <div class="fade-in-up">
+          <p class="eyebrow flex items-center gap-2">
+            <span class="agent-pulse"></span>
+            Agentic CRM for Australian mortgage brokers
+          </p>
+          <h1 class="h-display-xl mt-5">
+            Get more deals.<br />
+            <span class="italic" style="color: var(--color-primary);">Settled.</span>
+          </h1>
+          <p
+            class="text-[19px] text-[var(--color-muted-fg)] mt-9 max-w-[58ch] leading-relaxed"
+          >
+            Pipeline, AI agents, automations and compliance, built for Australian brokers.
+          </p>
+
+          <EmailCapture
+            variant="hero"
+            source="hero-desktop"
+            cta="Get early access"
+          />
+
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[var(--color-muted-fg)]">
+            <span class="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Free teammate seats
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Built for AU rules & lenders
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 7l3 3 5-6" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Bring your existing aggregator
+            </span>
+          </div>
+        </div>
+
+        {/* Hero device — Deal command centre */}
+        <div class="relative fade-in-up" style="animation-delay: 120ms;">
+          <BrowserFrame title="" url="app.settled.com.au/deals/sarah-chen">
+            <DealCommandCenter />
+          </BrowserFrame>
+
+          {/* Floating "approval task" pill */}
+          <div
+            class="absolute -top-3 -right-12 flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-[var(--color-border)] shadow-[0_8px_30px_-10px_rgba(20,30,28,0.18)] z-20 float-y"
+          >
+            <span class="agent-pulse"></span>
+            <span class="text-[12px] font-medium">3 drafts waiting on you</span>
+          </div>
+
+          {/* Settled mascot — leans on the bottom-left of the device */}
+          <img
+            src="/mascot/kitten.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute z-20 kitten-bob pointer-events-none select-none"
+            style="left: -56px; bottom: -28px; width: 116px; height: auto; transform-origin: bottom center; animation-delay: 1.2s;"
+            width="492"
+            height="581"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       PRODUCT VIDEO
+       ============================================================ */}
+  <section class="py-12 md:py-24">
+    <div class="container-page">
+      <div class="text-center max-w-[640px] mx-auto mb-6 md:mb-10">
+        <p class="eyebrow">A 12-second walkthrough</p>
+        <h2 class="h-display-md mt-3">Pipeline. Draft. Approve. Settled.</h2>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--color-border)] shadow-[0_30px_80px_-30px_rgba(20,30,28,0.18)]">
+        <video
+          id="hero-video"
+          src="/video/hero.mp4"
+          poster="/video/hero-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="w-full h-auto block"
+        ></video>
+
+        {/* Sound toggle */}
+        <button
+          type="button"
+          id="hero-sound-toggle"
+          class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-[oklch(0_0_0/0.55)] backdrop-blur-md text-white text-[13px] font-medium border border-white/10 hover:bg-[oklch(0_0_0/0.7)] transition-colors"
+          aria-label="Unmute video"
+          data-muted="true"
+        >
+          <svg
+            id="hero-sound-icon-muted"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6h2.5L9 3v10L5.5 10H3V6z"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+            <line x1="11.5" y1="6" x2="14.5" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="14.5" y1="6" x2="11.5" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg
+            id="hero-sound-icon-on"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            class="hidden"
+          >
+            <path
+              d="M3 6h2.5L9 3v10L5.5 10H3V6z"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11 6c.8.6 1.3 1.4 1.3 2s-.5 1.4-1.3 2"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M12.6 4.5c1.5 1 2.4 2.2 2.4 3.5s-.9 2.5-2.4 3.5"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="hero-sound-label">Click for sound</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const video = document.getElementById("hero-video") as HTMLVideoElement | null;
+    const toggle = document.getElementById("hero-sound-toggle");
+    const iconMuted = document.getElementById("hero-sound-icon-muted");
+    const iconOn = document.getElementById("hero-sound-icon-on");
+    const label = document.getElementById("hero-sound-label");
+
+    if (video && toggle && iconMuted && iconOn && label) {
+      const setMuted = (muted: boolean) => {
+        video.muted = muted;
+        toggle.setAttribute("data-muted", String(muted));
+        toggle.setAttribute("aria-label", muted ? "Unmute video" : "Mute video");
+        iconMuted.classList.toggle("hidden", !muted);
+        iconOn.classList.toggle("hidden", muted);
+        label.textContent = muted ? "Click for sound" : "Sound on";
+        if (!muted) {
+          // Restart from start so the music plays from the top
+          try {
+            video.currentTime = 0;
+          } catch (_) {}
+          void video.play();
+        }
+      };
+
+      toggle.addEventListener("click", () => setMuted(!video.muted));
+    }
+  </script>
+
+  {/* ============================================================
+       LENDER MARQUEE
+       ============================================================ */}
+  <LenderMarquee />
+
+  {/* ============================================================
+       PROBLEM / PROMISE
+       ============================================================ */}
+  <section class="py-16 md:py-32 relative">
+    <div class="container-page">
+      <div class="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-20 items-start">
+        <div class="lg:sticky lg:top-28 relative">
+          <p class="eyebrow">The problem</p>
+          <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">
+            Most CRMs were built for dinosaurs.
+          </h2>
+          <img
+            src="/mascot/kitten-dino.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute hidden lg:block kitten-bob pointer-events-none select-none z-10"
+            style="right: auto; left: 30%; bottom: -200px; width: 142px; height: auto; transform-origin: bottom center; animation-delay: 0.6s;"
+            width="653"
+            height="816"
+          />
+          <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+            Clunky tabs, doc chasing in Outlook, BID in Word. You went broking to help families, not feed a portal.
+          </p>
+          <p class="text-[16px] text-[var(--color-foreground)] mt-5 leading-relaxed">
+            Settled is the opposite. Calm, fast, quietly doing your busywork.
+          </p>
+          {/* Mobile-only kitten — sits between the heading block and the cards */}
+          <img
+            src="/mascot/kitten-dino.png"
+            alt=""
+            aria-hidden="true"
+            class="lg:hidden kitten-bob pointer-events-none select-none mt-6 ml-auto block"
+            style="width: 84px; height: auto; transform-origin: bottom center; animation-delay: 0.6s;"
+            width="653"
+            height="816"
+          />
+        </div>
+
+        <div class="swipe-row md:grid md:grid-cols-2 md:gap-4">
+          {[
+            {
+              t: "One pipeline, end to end",
+              d: "Leads, deals, clients — sorted by what needs you next.",
+              icon: '<rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="11" y="4" width="6" height="10" rx="1.5"/><rect x="11" y="16" width="6" height="4" rx="1.5"/>',
+            },
+            {
+              t: "AI agents in your voice",
+              d: "Agents draft the work. You press approve.",
+              icon: '<path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/>',
+            },
+            {
+              t: "Lender matching that knows AU",
+              d: "Policy, servicing and pricing for every lender on your panel.",
+              icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+            },
+            {
+              t: "Compliance that defends itself",
+              d: "BID, audit trail, evidence pack — one click. Built for ASIC.",
+              icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+            },
+            {
+              t: "A client portal you'd send your mum",
+              d: "Mobile-first fact find. Live status. Your brand.",
+              icon: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/>',
+            },
+            {
+              t: "Real teammate seats — free",
+              d: "Real logins. Real attribution. No more shared passwords.",
+              icon: '<path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0z"/><path d="M3 21v-1a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v1"/>',
+            },
+          ].map((f) => (
+            <div class="card-flat p-6 hover:border-[var(--color-border-strong)] transition-colors">
+              <span class="inline-flex w-10 h-10 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary)] mb-4">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
+              </span>
+              <h3 class="text-[16.5px] font-medium" style="font-family: var(--font-display);">{f.t}</h3>
+              <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+                {f.d}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       EMAIL STRIPE 1
+       ============================================================ */}
+  <EmailCapture
+    variant="stripe"
+    source="midpage-1"
+    heading="Tired of stitching seven tools together?"
+    sub="Settled is the one workspace your broking day fits inside. Get on the early-access list."
+    cta="Get early access"
+  />
+
+  {/* ============================================================
+       AGENTS SECTION
+       ============================================================ */}
+  <section class="py-16 md:py-32 relative">
+    <div class="container-page">
+      <div class="relative max-w-[820px]">
+        <p class="eyebrow">AI agents</p>
+        <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">
+          5 AI agents working alongside you.
+        </h2>
+        <p class="text-[15.5px] md:text-[17px] text-[var(--color-muted-fg)] mt-4 md:mt-5 leading-relaxed">
+          They draft. You approve. Nothing sends without your say-so. queue first — never in a client's inbox without your approval. No black box, no vibes, no LLM-bro nonsense.</span>
+        </p>
+        {/* Mobile-only kitten — tucked next to the heading block */}
+        <img
+          src="/mascot/kitten-curious.png"
+          alt=""
+          aria-hidden="true"
+          class="lg:hidden kitten-bob pointer-events-none select-none mt-5 ml-auto block"
+          style="width: 78px; height: auto; transform-origin: bottom center; animation-delay: 1.0s;"
+          width="643"
+          height="870"
+        />
+      </div>
+
+      <div class="relative mt-12 md:mt-28">
+        {/* Lying kitten perched on top-right of the cards row, lg+ only */}
+        <img
+          src="/mascot/kitten-lying.png"
+          alt=""
+          aria-hidden="true"
+          class="absolute hidden lg:block kitten-bob pointer-events-none select-none z-10"
+          style="right: 24px; top: -82px; width: 184px; height: auto; transform-origin: bottom center; animation-delay: 1.4s; filter: drop-shadow(0 14px 28px rgba(20,30,28,0.18));"
+          width="798"
+          height="492"
+        />
+
+        <div class="swipe-row md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4">
+        <AgentTile
+          name="Comms"
+          role="Drafts client SMS & email"
+          job="Drafts the message in your voice. You approve, it sends."
+          example={`"Hi Sarah, your conditional approval came through with Macquarie. I'll send the next steps shortly."`}
+          tone="teal"
+          highlight={true}
+        />
+        <AgentTile
+          name="Intake"
+          role="Qualifies new leads"
+          job="Cleans up new enquiries. Nudges cold leads back to life."
+          tone="amber"
+        />
+        <AgentTile
+          name="BID"
+          role="Drafts your Best Interests Duty record"
+          job="Structures your BID record. You sign off. Evidence attached."
+          tone="indigo"
+        />
+        <AgentTile
+          name="Naming"
+          role="Files & deal labels"
+          job="Renames 'payslip-final-FINAL.pdf' into something findable."
+          tone="rose"
+        />
+        <AgentTile
+          name="Retention"
+          role="Watches your back book"
+          job="Spots fixed-rate expiries before another broker does."
+          tone="teal"
+        />
+        <AgentTile
+          name="More coming"
+          role="Roadmap"
+          job="Settlement, check-ins, referrals. Tell us — we'll build it."
+          tone="neutral"
+        />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       AUTOMATIONS SHOWCASE
+       ============================================================ */}
+  <section class="py-16 md:py-32 bg-[var(--color-stone)] border-y border-[var(--color-border)] relative overflow-hidden">
+    <div class="container-page">
+      <div class="grid lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-16 items-start">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow">Automations</p>
+          <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">
+            16 automations. On day one.
+          </h2>
+          <p class="text-[15.5px] md:text-[16px] text-[var(--color-muted-fg)] mt-4 md:mt-5 leading-relaxed">
+            Welcome SMS, conditional-approval congrats, RBA alerts, Christmas cards.
+          </p>
+          <p class="text-[16px] text-[var(--color-foreground)] mt-5 leading-relaxed font-medium">
+            Toggle on what you want. Nothing sends without your approval.
+          </p>
+          <div class="mt-7 flex items-center gap-3">
+            <a href="/product/automations" class="btn btn-secondary btn-sm">See all 16 →</a>
+            <span class="text-[12.5px] text-[var(--color-muted-fg)]">Custom automations in 60 seconds.</span>
+          </div>
+          <img
+            src="/mascot/kitten-purring.png"
+            alt=""
+            aria-hidden="true"
+            class="hidden lg:block kitten-bob pointer-events-none select-none mt-14 mx-auto"
+            style="width: 280px; height: auto; transform-origin: bottom center; animation-delay: 1.6s;"
+            width="943"
+            height="486"
+          />
+        </div>
+
+        <div class="swipe-row md:grid md:grid-cols-2 md:gap-3">
+          <AutomationCard
+            title="Welcome SMS"
+            channel="SMS · fires immediately on new lead"
+            description="Warm intro SMS in your voice, fires on new lead."
+            stat="42 sent this month · 38% reply rate"
+            on={true}
+            icon="wave"
+          />
+          <AutomationCard
+            title="Conditional approval"
+            channel="SMS + Email · fires on stage change"
+            description="Drafts the congrats SMS + next-steps email for approval."
+            stat="18 sent this month"
+            on={true}
+            icon="check"
+          />
+          <AutomationCard
+            title="Cold lead nudge"
+            channel="Task for broker · 7 days no reply"
+            description="Drops a draft message + context into your task queue."
+            stat="9 saved leads this quarter"
+            on={true}
+            icon="snowflake"
+          />
+          <AutomationCard
+            title="Settlement day"
+            channel="Email · fires on settlement"
+            description="Warm settled email + optional 3-month check-in."
+            stat="On by default"
+            on={true}
+            icon="home"
+          />
+          <AutomationCard
+            title="Fixed rate expiring"
+            channel="Email · 90 days before expiry"
+            description="Spots maturities. Drafts a rate-review invite for sign-off."
+            stat="Catches refis before they leave"
+            on={true}
+            icon="calendar-clock"
+          />
+          <AutomationCard
+            title="RBA rate change"
+            channel="Email broadcast · manual send"
+            description="Personalised rate-change emails to your whole back book."
+            stat="142 clients · ready when you are"
+            on={false}
+            icon="trending-down"
+          />
+          <AutomationCard
+            title="Clawback alert"
+            channel="Task for broker only"
+            description="Warns you before the clawback window closes. Broker only."
+            stat="Broker only · zero false alarms"
+            on={true}
+            icon="shield"
+          />
+          <AutomationCard
+            title="Christmas card"
+            channel="Email · scheduled 20 Dec"
+            description="A genuine note to clients, drafted in your voice."
+            stat="Scheduled · 20 Dec"
+            on={true}
+            icon="gift"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       CLIENT PORTAL
+       ============================================================ */}
+  <section class="py-16 md:py-32">
+    <div class="container-page">
+      <div class="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <p class="eyebrow">Client portal</p>
+          <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">
+            A 5-star client experience, every time.
+          </h2>
+          <p class="text-[15.5px] md:text-[16px] text-[var(--color-muted-fg)] mt-4 md:mt-5 leading-relaxed">
+            A mobile-first fact find clients actually finish. Live status. Your brand.
+          </p>
+          <ul class="mt-7 space-y-3">
+            {[
+              "Fact find broken into 8 minute-sized chunks — finishable in one sitting",
+              "Auto-saves every keystroke. No-one ever loses 40 minutes of typing again.",
+              "Direct upload from a phone camera — payslips, IDs, contracts",
+            ].map((p) => (
+              <li class="flex items-start gap-3 text-[14.5px]">
+                <span class="mt-[7px] inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] flex-shrink-0"></span>
+                <span class="text-[var(--color-foreground)]">{p}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8 flex items-center gap-3">
+            <a href="/product/client-portal" class="btn btn-secondary btn-sm">See the portal →</a>
+          </div>
+        </div>
+
+        {/* Phone mockup */}
+        <div class="flex justify-center lg:justify-end relative">
+          <img
+            src="/mascot/kitten-peeking.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute hidden lg:block kitten-bob pointer-events-none select-none z-20"
+            style="right: 104px; top: -64px; width: 132px; height: auto; transform-origin: bottom center; animation-delay: 1.0s;"
+            width="752"
+            height="543"
+          />
+          <div class="relative w-[300px] md:w-[340px] aspect-[9/19] rounded-[44px] bg-[#1A1A17] p-[10px] shadow-[0_30px_80px_-30px_rgba(20,30,28,0.4)]">
+            {/* Mobile-only kitten — hangs off the right side of the phone */}
+            <img
+              src="/mascot/kitten-peeking.png"
+              alt=""
+              aria-hidden="true"
+              class="absolute lg:hidden kitten-bob pointer-events-none select-none z-20"
+              style="right: -56px; bottom: 28%; width: 100px; height: auto; transform-origin: bottom center; animation-delay: 1.0s; filter: drop-shadow(0 12px 24px rgba(20,30,28,0.18));"
+              width="752"
+              height="543"
+            />
+            <div class="absolute top-[10px] left-1/2 -translate-x-1/2 w-32 h-6 rounded-full bg-[#1A1A17] z-10"></div>
+            <div class="rounded-[36px] bg-[var(--color-background)] h-full overflow-hidden">
+              <div class="px-5 pt-12 pb-4 border-b border-[var(--color-border)]">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-md bg-[var(--color-primary)] inline-flex items-center justify-center text-white text-[11px] font-semibold">A</span>
+                  <span class="text-[12px] font-medium">Ascend Broking</span>
+                  <span class="ml-auto text-[10px] text-[var(--color-muted-fg)]">Step 4 of 8</span>
+                </div>
+                <p class="text-[10.5px] text-[var(--color-muted-fg)] mt-3 uppercase tracking-[0.12em] font-semibold">Income</p>
+                <h3 class="text-[20px] mt-1.5" style="font-family: var(--font-display);">Tell us about your work.</h3>
+              </div>
+              <div class="p-5 space-y-3.5">
+                <div>
+                  <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Employer</label>
+                  <div class="mt-1.5 px-3 py-2.5 rounded-md border border-[var(--color-border-strong)] text-[13.5px]">Bright Health Pty Ltd</div>
+                </div>
+                <div>
+                  <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Gross income (annual)</label>
+                  <div class="mt-1.5 px-3 py-2.5 rounded-md border border-[var(--color-border-strong)] text-[13.5px] tabular">$ 142,000</div>
+                </div>
+                <div>
+                  <label class="text-[10.5px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Last two payslips</label>
+                  <div class="mt-1.5 px-3 py-3 rounded-md border-2 border-dashed border-[var(--color-border-strong)] text-[12.5px] text-[var(--color-muted-fg)] text-center">
+                    Tap to upload from camera
+                  </div>
+                  <p class="text-[10.5px] text-[var(--color-primary)] mt-2 flex items-center gap-1.5">
+                    <span class="agent-pulse"></span>
+                    Auto-saved a moment ago
+                  </p>
+                </div>
+              </div>
+              <div class="px-5 pt-3">
+                <button class="w-full py-2.5 rounded-md bg-[var(--color-foreground)] text-white text-[13.5px] font-medium">
+                  Continue
+                </button>
+                <button class="w-full py-2 mt-1.5 text-[12.5px] text-[var(--color-muted-fg)]">Save and finish later</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       EMAIL STRIPE 2
+       ============================================================ */}
+  <EmailCapture
+    variant="stripe"
+    source="midpage-2"
+    heading="Want to see this in your own files?"
+    sub="We're letting brokers in slowly. Drop your email — we'll show you Settled with one of your real deals loaded."
+    cta="Request a personal walkthrough"
+  />
+
+  {/* ============================================================
+       COMPLIANCE / BID
+       ============================================================ */}
+  <section class="py-16 md:py-32 bg-[#13130f] text-[#FAFAF7] no-dots">
+    <div class="container-page">
+      <div class="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20 items-center">
+        <div>
+          <p class="eyebrow" style="color: oklch(0.84 0.13 165);">Compliance & BID</p>
+          <h2 class="h-display-lg mt-3 md:mt-4" style="color: #FAFAF7; font-weight: 600; font-size: clamp(26px, 6.4vw, 56px);">
+            Built for ASIC. Quiet about it.
+          </h2>
+          <p class="text-[15.5px] md:text-[16px] mt-4 md:mt-5 leading-relaxed" style="color: oklch(0.82 0.01 80);">
+            BID, audit trail, evidence pack — generated as you work. One-click export.
+          </p>
+
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            {[
+              { v: "1-click", l: "Evidence pack export" },
+              { v: "100%", l: "Actions attributed to a real user" },
+              { v: "AU", l: "Hosted in Sydney (ap-southeast-2)" },
+              { v: "ISO 27001", l: "Aggregator-grade security in progress" },
+            ].map((s) => (
+              <div>
+                <div class="text-[28px] tracking-tight" style="font-family: var(--font-display); color: #FAFAF7;">{s.v}</div>
+                <div class="text-[12.5px] text-[oklch(0.65_0.01_80)] mt-0.5">{s.l}</div>
+              </div>
+            ))}
+          </div>
+
+          <a href="/product/compliance" class="btn btn-sm btn-teal mt-8">How compliance works →</a>
+        </div>
+
+        <div>
+          <BrowserFrame title="BID — Sarah Chen" url="app.settled.com.au/bid/sc-2026-001" tone="dark">
+            <div class="p-6 text-[#FAFAF7]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] text-[oklch(0.65_0.01_80)] font-semibold">Best Interests Duty record</span>
+                <span class="pill" style="background: oklch(0.4 0.09 165); color: white; border-color: transparent;">Draft · awaiting Wilson</span>
+              </div>
+              <h3 class="text-[22px]" style="font-family: var(--font-display); color: #FAFAF7;">Sarah Chen — Refinance</h3>
+              <p class="text-[12.5px] mt-1" style="color: oklch(0.72 0.01 80);">$640,000 · ANZ → Macquarie · BID drafted by agent</p>
+
+              <div class="hairline mt-5" style="background: #2a2a26;"></div>
+
+              <div class="mt-5 space-y-4">
+                {[
+                  { l: "Client objectives", v: "Lower repayments and offset facility for partner's salary." },
+                  { l: "Loans considered", v: "ANZ Simplicity (current), CBA Wealth, Macquarie Basic, ING Mortgage Simplifier." },
+                  { l: "Recommendation reasoning", v: "Macquarie Basic — 6.04% comp, full offset, no app fee. Saves $214/mo. Servicing meets policy." },
+                  { l: "Why not the alternatives", v: "ING cheaper rate but no offset. CBA higher comp. ANZ retain offer not competitive." },
+                ].map((s) => (
+                  <div>
+                    <p class="text-[10.5px] uppercase tracking-[0.12em] text-[oklch(0.65_0.01_80)] font-semibold">{s.l}</p>
+                    <p class="text-[13.5px] text-[#FAFAF7] mt-1.5 leading-relaxed">{s.v}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="hairline mt-6" style="background: #2a2a26;"></div>
+
+              <div class="mt-5 flex items-center justify-between">
+                <p class="text-[11.5px] text-[oklch(0.65_0.01_80)]">
+                  Drafted by <span class="text-[#FAFAF7] font-medium">BID agent</span> · 14 evidence items linked
+                </p>
+                <button class="btn btn-sm btn-teal">Review & sign</button>
+              </div>
+            </div>
+          </BrowserFrame>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {/* ============================================================
+       TESTIMONIALS / WHAT BROKERS TOLD US
+       ============================================================ */}
+  <section class="py-16 md:py-32">
+    <div class="container-page">
+      <div class="max-w-[680px]">
+        <p class="eyebrow">What brokers told us</p>
+        <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">
+          We talked to 47 brokers before writing a line of code.
+        </h2>
+        <p class="text-[15.5px] md:text-[16px] text-[var(--color-muted-fg)] mt-4 md:mt-5 leading-relaxed">
+          The same complaints kept coming up. So we built the opposite.
+        </p>
+      </div>
+
+      <div class="swipe-row md:grid md:grid-cols-3 md:gap-6 mt-6 md:mt-14">
+        {[
+          {
+            q: "I spend more time on data entry than on actual broking. The CRM is fighting me.",
+            initial: "S",
+            city: "Sydney",
+            tenure: "8 years broking",
+            gradient: "from-[oklch(0.7_0.12_165)] to-[oklch(0.45_0.09_165)]",
+          },
+          {
+            q: "My assistant and I share a login because the software charges per seat. It's a compliance disaster waiting to happen.",
+            initial: "B",
+            city: "Brisbane",
+            tenure: "14 years broking",
+            gradient: "from-[oklch(0.78_0.12_70)] to-[oklch(0.5_0.12_60)]",
+          },
+          {
+            q: "Half my fact finds get abandoned because clients can't finish them on a phone. We're losing deals to the form.",
+            initial: "M",
+            city: "Melbourne",
+            tenure: "3 years broking",
+            gradient: "from-[oklch(0.7_0.13_270)] to-[oklch(0.42_0.12_270)]",
+          },
+        ].map((t) => (
+          <div class="relative rounded-2xl bg-white border border-[var(--color-border)] p-7 md:p-8 shadow-[0_2px_4px_rgba(20,30,28,0.04),_0_12px_32px_-12px_rgba(20,30,28,0.12)] hover:shadow-[0_4px_8px_rgba(20,30,28,0.05),_0_24px_48px_-16px_rgba(20,30,28,0.18)] hover:-translate-y-0.5 transition-all duration-300">
+            {/* 5-star rating */}
+            <div class="flex items-center gap-1" aria-label="5 out of 5 stars">
+              {[0, 1, 2, 3, 4].map(() => (
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="var(--color-primary)" aria-hidden="true">
+                  <path d="M10 1.5l2.6 5.3 5.9.86-4.25 4.14 1 5.85L10 14.8l-5.25 2.76 1-5.85L1.5 7.66l5.9-.86L10 1.5z" />
+                </svg>
+              ))}
+            </div>
+
+            {/* Quote glyph */}
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              aria-hidden="true"
+              class="absolute top-7 right-7 opacity-[0.08]"
+            >
+              <path d="M8 24c0-6 3-11 9-12v3c-3.5 1-5.5 4.5-5.5 7h5.5v10H8V24zm15 0c0-6 3-11 9-12v3c-3.5 1-5.5 4.5-5.5 7h5.5v10H23V24z" fill="var(--color-foreground)" />
+            </svg>
+
+            {/* Quote */}
+            <p class="text-[16.5px] md:text-[17px] text-[var(--color-foreground)] mt-5 leading-[1.55]" style="font-family: var(--font-display); font-weight: 500;">
+              {t.q}
+            </p>
+
+            {/* Divider */}
+            <div class="mt-6 pt-5 border-t border-[var(--color-border)] flex items-center gap-3">
+              <span
+                class={`inline-flex w-10 h-10 items-center justify-center rounded-full bg-gradient-to-br ${t.gradient} text-white text-[15px] font-semibold flex-shrink-0 shadow-[0_4px_10px_-3px_rgba(20,30,28,0.25)]`}
+                style="font-family: var(--font-display);"
+                aria-hidden="true"
+              >
+                {t.initial}
+              </span>
+              <div class="min-w-0">
+                <p class="text-[13.5px] font-semibold text-[var(--color-foreground)] leading-tight">
+                  Broker · {t.city}
+                </p>
+                <p class="text-[12px] text-[var(--color-muted-fg)] mt-0.5">
+                  {t.tenure}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       PRICING TEASER
+       ============================================================ */}
+  <section class="py-16 md:py-32 border-t border-[var(--color-border)]">
+    <div class="container-page">
+      <div class="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-center">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h2 class="h-display-lg mt-3 md:mt-4" style="font-size: clamp(26px, 6.4vw, 56px);">One plan. Free teammates. No contracts.</h2>
+          <p class="text-[15.5px] md:text-[16px] text-[var(--color-muted-fg)] mt-4 md:mt-5 leading-relaxed">
+            <span class="text-[var(--color-foreground)] font-medium">Teammate seats free, forever.</span> Broker seat below your aggregator software., and the broker seat will be priced under what your aggregator software charges today.</span>
+          </p>
+          <a href="/pricing" class="btn btn-secondary btn-sm mt-7">See the pricing page →</a>
+        </div>
+
+        <div class="card-flat p-6 md:p-10 grid-bg relative">
+          <img
+            src="/mascot/kitten-sleeping.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute hidden lg:block pointer-events-none select-none"
+            style="right: -42px; top: -56px; width: 124px; height: auto;"
+            width="899"
+            height="755"
+          />
+          {/* Mobile: tucked into the top-right corner of the pricing card */}
+          <img
+            src="/mascot/kitten-sleeping.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute lg:hidden pointer-events-none select-none"
+            style="right: -10px; top: -28px; width: 64px; height: auto;"
+            width="899"
+            height="755"
+          />
+          <p class="eyebrow">Foundation broker</p>
+          <div class="flex items-baseline gap-3 mt-3">
+            <span class="text-[56px] tracking-tight" style="font-family: var(--font-display);">TBA</span>
+            <span class="text-[14px] text-[var(--color-muted-fg)]">per broker, per month · billed monthly</span>
+          </div>
+          <p class="text-[13px] text-[var(--color-muted-fg)] mt-2">Locked-in foundation rate for early-access brokers.</p>
+          <ul class="mt-7 space-y-3 text-[14px]">
+            {[
+              "Unlimited deals & clients",
+              "All AI agents (Comms, Intake, BID, Naming, Retention)",
+              "All 16 automations + custom automation builder",
+              "Free teammate seats — invite as many as you need",
+            ].map((p) => (
+              <li class="flex items-start gap-3">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="mt-0.5 flex-shrink-0">
+                  <circle cx="8" cy="8" r="7.5" stroke="var(--color-primary)" stroke-width="1"/>
+                  <path d="M5 8l2 2 4-4" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+       FINAL CTA
+       ============================================================ */}
+  <section id="join" class="py-16 md:py-36 relative overflow-hidden">
+    <div
+      class="absolute inset-0 grid-bg opacity-50 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -bottom-32 -left-32 w-[640px] h-[640px] rounded-full bg-[var(--color-primary-soft)] opacity-60 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <img
+      src="/mascot/kitten-curious.png"
+      alt=""
+      aria-hidden="true"
+      class="absolute hidden lg:block kitten-bob pointer-events-none select-none z-10"
+      style="left: 6%; bottom: 64px; width: 132px; height: auto; transform-origin: bottom center; animation-delay: 0.8s;"
+      width="643"
+      height="870"
+    />
+    {/* Mobile: small curious kitten in the bottom-right of the final CTA */}
+    <img
+      src="/mascot/kitten-curious.png"
+      alt=""
+      aria-hidden="true"
+      class="absolute lg:hidden kitten-bob pointer-events-none select-none z-10"
+      style="right: 16px; bottom: 12px; width: 76px; height: auto; transform-origin: bottom center; animation-delay: 0.8s;"
+      width="643"
+      height="870"
+    />
+
+    <div class="container-page relative">
+      <div class="text-center max-w-[760px] mx-auto">
+        <p class="eyebrow">Early access</p>
+        <h2 class="h-display-xl mt-4 md:mt-5">
+          Be one of the first <span class="italic" style="color: var(--color-primary);">100</span> brokers on Settled.
+        </h2>
+        <p class="text-[16px] md:text-[18px] text-[var(--color-muted-fg)] mt-4 md:mt-6 leading-relaxed">
+          Drop your email. We'll show you Settled with one of your real deals.
+        </p>
+
+        <div class="mt-6 md:mt-10 flex justify-center">
+          <EmailCapture variant="hero" source="footer-cta" cta="Get early access" />
+        </div>
+
+        <p class="text-[12.5px] text-[var(--color-muted-fg)] mt-6">
+          No spam. No drip sequence. We email you when there's something real to show.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,68 @@
+---
+import EmailCapture from "./EmailCapture.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  sub: string;
+  source: string;
+  kitten?: {
+    src: string;
+    width: number;
+    height: number;
+    /** CSS string for absolute positioning + size, e.g. "right: 48px; bottom: 32px; width: 180px;" */
+    style?: string;
+  };
+}
+const { eyebrow, title, sub, source, kitten } = Astro.props;
+
+const kittenStyle =
+  kitten?.style ??
+  "right: 0; bottom: 0; width: 180px; height: auto; transform-origin: bottom center; animation-delay: 0.6s;";
+---
+
+<section class="relative overflow-hidden border-b border-[var(--color-border)]">
+  <div class="absolute inset-0 grid-bg opacity-50 pointer-events-none" aria-hidden="true"></div>
+  <div
+    class="absolute -top-32 -right-24 w-[480px] h-[480px] rounded-full bg-[var(--color-primary-soft)] opacity-50 blur-3xl pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-page relative pt-8 pb-10 md:pt-20 md:pb-20">
+    {kitten && (
+      <img
+        src={kitten.src}
+        alt=""
+        aria-hidden="true"
+        class="absolute hidden lg:block kitten-bob pointer-events-none select-none z-10"
+        style={kittenStyle}
+        width={kitten.width}
+        height={kitten.height}
+      />
+    )}
+
+    <div class="max-w-[820px]">
+      <p class="eyebrow flex items-center gap-2"><span class="agent-pulse"></span>{eyebrow}</p>
+      <h1 class="h-display-xl mt-3 md:mt-5" set:html={title} />
+      <p class="text-[15.5px] md:text-[18px] text-[var(--color-muted-fg)] mt-4 md:mt-6 max-w-[60ch] leading-relaxed">
+        {sub}
+      </p>
+      <EmailCapture variant="hero" source={source} cta="Get early access" />
+    </div>
+
+    {/* Mobile-only mascot — small, sits in the bottom-right corner of the
+        hero where there's nothing to block. Hidden on lg+ where the page
+        uses the configured `kitten` prop instead. */}
+    {kitten && (
+      <img
+        src={kitten.src}
+        alt=""
+        aria-hidden="true"
+        class="absolute lg:hidden kitten-bob pointer-events-none select-none z-10"
+        style="right: 8px; bottom: 8px; width: 84px; height: auto; opacity: 0.92; transform-origin: bottom center; animation-delay: 0.6s;"
+        width={kitten.width}
+        height={kitten.height}
+      />
+    )}
+  </div>
+</section>

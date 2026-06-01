@@ -1,0 +1,126 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import EmailCapture from "../components/EmailCapture.astro";
+---
+
+<Base
+  title="Book a demo — Settled"
+  description="See Settled with one of your real deals loaded. 30-minute personal walkthrough."
+  hideNavCta={true}
+>
+  <section class="relative overflow-hidden border-b border-[var(--color-border)]">
+    <div class="absolute inset-0 grid-bg opacity-50 pointer-events-none" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 -right-24 w-[480px] h-[480px] rounded-full bg-[var(--color-primary-soft)] opacity-50 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <div class="container-page relative pt-8 md:pt-24 pb-10 md:pb-20">
+      <div class="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-14 items-start">
+        <div>
+          <p class="eyebrow flex items-center gap-2"><span class="agent-pulse"></span>30-minute personal walkthrough</p>
+          <h1 class="h-display-xl mt-3 md:mt-5">Bring a real deal.<br />We'll show you Settled.</h1>
+          <p class="text-[18px] text-[var(--color-muted-fg)] mt-4 md:mt-6 max-w-[60ch] leading-relaxed">
+            Send us a real deal. We pre-load it. The walkthrough uses your data, not "Acme Mortgages".
+          </p>
+
+          <ul class="mt-5 md:mt-8 space-y-3 text-[15px]">
+            {[
+              "30 minutes, screen-share, your timezone",
+              "Driven by you — interrupt and ask anything",
+              "Walks the deal end-to-end: pipeline → portal → match → BID → settle",
+            ].map((p) => (
+              <li class="flex items-start gap-3">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="mt-1 flex-shrink-0">
+                  <path d="M3 8l3 3 7-8" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card-flat p-7 md:p-9 relative">
+          <img
+            src="/mascot/kitten-curious.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute hidden lg:block kitten-bob pointer-events-none select-none"
+            style="right: -32px; top: -64px; width: 116px; height: auto; transform-origin: bottom center; animation-delay: 0.8s;"
+            width="643"
+            height="870"
+          />
+          <img
+            src="/mascot/kitten-lying.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute lg:hidden kitten-bob pointer-events-none select-none"
+            style="right: 8px; top: -44px; width: 78px; height: auto; transform-origin: bottom center; animation-delay: 0.7s;"
+            width="798"
+            height="492"
+          />
+          <p class="eyebrow">Request a walkthrough</p>
+          <h2 class="text-[26px] mt-3" style="font-family: var(--font-display);">Tell us where to send the calendar link.</h2>
+
+          <form
+            id="demo-form"
+            class="wl-form mt-6 space-y-3"
+            data-source="demo-page"
+            novalidate
+          >
+            <div>
+              <label class="text-[12px] text-[var(--color-muted-fg)] uppercase tracking-[0.1em] font-semibold">Email</label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="you@yourbroking.com.au"
+                autocomplete="email"
+                class="mt-1.5 w-full h-14 px-5 rounded-xl bg-white border border-[var(--color-border-strong)] text-[16px] focus:outline-none focus:border-[var(--color-primary)] shadow-[0_2px_0_oklch(0.92_0.008_80)]"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-teal h-14 w-full px-6 text-[15px] rounded-xl">
+              <span class="wl-cta-label">Send me the calendar link</span>
+              <span class="wl-cta-spinner hidden">…</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 7h10m0 0L8 3m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <p class="wl-msg text-[13px] text-[var(--color-muted-fg)]" aria-live="polite"></p>
+          </form>
+
+          <p class="text-[12px] text-[var(--color-muted-fg)] mt-5 text-center">
+            We email you within one business day with a Calendly link and the deal-import instructions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Section>
+    <div class="text-center max-w-[600px] mx-auto">
+      <p class="eyebrow">What to expect</p>
+      <h2 class="h-display-lg mt-3 md:mt-4">We use your data, not a stock demo.</h2>
+      <p class="text-[16px] text-[var(--color-muted-fg)] mt-3 md:mt-5 leading-relaxed">
+        Most demos show you fake clients with names like "John Smith" and "Acme Co". You leave the call no closer to knowing if the product fits. We don't do that.
+      </p>
+    </div>
+
+    <div class="mt-8 md:mt-12 grid md:grid-cols-3 gap-3 md:gap-4">
+      {[
+        { n: "01", t: "Send a deal", d: "CSV row, screenshot or just type out the basics. No sensitive details — we mask anything we don't need.", s: "CSV, screenshot, or just the basics. We mask what we don't need." },
+        { n: "02", t: "We pre-load the workspace", d: "By the time we hop on the call, your deal is in the pipeline, your client is in the portal, your BID is half-drafted.", s: "Your deal in the pipeline. Your client in the portal. BID half-drafted." },
+        { n: "03", t: "30-minute walkthrough", d: "End-to-end on your data. Ask anything. We don't pivot to a sales pitch.", s: "End-to-end on your data. No sales pitch." },
+      ].map((s) => (
+        <div class="card-flat p-7">
+          <p class="text-[11px] font-semibold text-[var(--color-primary)] tabular tracking-[0.1em]">{s.n}</p>
+          <h3 class="text-[18px] mt-3" style="font-family: var(--font-display);">{s.t}</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+            {s.s}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+</Base>

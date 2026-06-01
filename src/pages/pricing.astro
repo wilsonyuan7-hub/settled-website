@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import EmailCapture from "../components/EmailCapture.astro";
+
+const features = [
+  "Unlimited deals and clients",
+  "All AI agents (Comms, Intake, BID, Naming, Retention)",
+  "All 16 automations + custom automation builder",
+  "Free teammate seats — invite as many as you need",
+  "Foundation pricing locked in for life",
+];
+---
+
+<Base
+  title="Pricing — Settled"
+  description="One plan. Free teammates. No contracts. Foundation pricing locked in for early-access brokers."
+>
+  <PageHero
+    eyebrow="Pricing"
+    title="One plan. Free teammates.<br/>No contracts."
+    sub="Teammate seats are free, forever. Broker seats priced under your aggregator software today."
+    source="page-pricing"
+    kitten={{
+      src: "/mascot/kitten-sleeping.png",
+      width: 899,
+      height: 755,
+      style: "right: 56px; bottom: 28px; width: 220px; height: auto;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-10 items-start">
+      <div class="card-flat p-6 md:p-10 grid-bg">
+        <p class="eyebrow">Foundation broker</p>
+        <div class="flex items-baseline gap-3 mt-3">
+          <span class="text-[48px] md:text-[64px] tracking-tight" style="font-family: var(--font-display);">TBA</span>
+          <span class="text-[14px] text-[var(--color-muted-fg)]">per broker, per month · billed monthly</span>
+        </div>
+        <p class="text-[13px] text-[var(--color-muted-fg)] mt-2">
+          Locked-in foundation rate for the first 100 early-access brokers.
+        </p>
+
+        <ul class="mt-7 space-y-3 text-[14.5px]">
+          {features.map((p) => (
+            <li class="flex items-start gap-3">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="mt-0.5 flex-shrink-0">
+                <circle cx="8" cy="8" r="7.5" stroke="var(--color-primary)" stroke-width="1"/>
+                <path d="M5 8l2 2 4-4" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-5">
+        <div class="card-flat p-5 md:p-7">
+          <h3 class="text-[20px]" style="font-family: var(--font-display);">What "free teammate seats" actually means.</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-3 leading-relaxed">
+            Every broker seat includes unlimited teammate seats. Each teammate gets their own login, their own home screen, their own task queue, and their own email identity. No per-seat trickery. Ever.
+          </p>
+        </div>
+        <div class="card-flat p-5 md:p-7">
+          <h3 class="text-[20px]" style="font-family: var(--font-display);">No contracts. No setup fees.</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-3 leading-relaxed">
+            Month-to-month. Cancel any time. We migrate you in for free, including importing your existing book.
+          </p>
+        </div>
+        <div class="card-flat p-5 md:p-7">
+          <h3 class="text-[20px]" style="font-family: var(--font-display);">Multi-broker practice?</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-3 leading-relaxed">
+            Pay per broker seat. Volume discounts for 5+ brokers. Email <a href="mailto:hello@settled.com.au" class="text-[var(--color-primary)] underline-offset-2 hover:underline">hello@settled.com.au</a> and we'll work it out.
+          </p>
+        </div>
+        <div class="card-flat p-5 md:p-7">
+          <h3 class="text-[20px]" style="font-family: var(--font-display);">Aggregator-paid?</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-3 leading-relaxed">
+            Some aggregators are exploring covering Settled subscriptions for their brokers. If yours is on the list, you may pay nothing. Talk to us.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="stripe"
+    source="pricing-stripe"
+    heading="Lock in foundation pricing."
+    sub="The first 100 brokers get the foundation rate locked in for life — even after we set the public price."
+    cta="Get early access"
+  />
+
+  <Section>
+    <div class="max-w-[800px] mx-auto relative">
+      <img
+        src="/mascot/kitten.png"
+        alt=""
+        aria-hidden="true"
+        class="lg:hidden kitten-bob pointer-events-none select-none absolute"
+        style="right: 8px; top: -28px; width: 72px; height: auto; transform-origin: bottom center; animation-delay: 0.5s;"
+        width="492"
+        height="581"
+      />
+      <p class="eyebrow text-center">FAQ</p>
+      <h2 class="h-display-lg mt-4 text-center">Common questions.</h2>
+      <div class="mt-10 space-y-2">
+        {[
+          { q: "When does Settled launch?", a: "We're letting brokers in slowly across 2026. Early-access invitations are going out in batches — your spot is held when you join the waitlist." },
+          { q: "Do I need to leave my aggregator?", a: "No. Settled works alongside your existing aggregator. Bring your panel, bring your loan-writer if you've got one, bring your contacts." },
+          { q: "What about migrating my existing book?", a: "We'll import your CSV from your current CRM or aggregator. Free, done by us, usually finished within 48 hours." },
+          { q: "Is my client data safe?", a: "Hosted in Sydney (ap-southeast-2). Encrypted at rest and in transit. ISO 27001 in progress. We're building this aggregator-grade from day one." },
+          { q: "Do AI agents cost extra?", a: "No. All five agents (Comms, Intake, BID, Naming, Retention) are included in the broker seat." },
+          { q: "Can I cancel any time?", a: "Yes. Month-to-month, no contracts. You can export your data on the way out." },
+        ].map((f) => (
+          <details class="card-flat overflow-hidden group">
+            <summary class="flex items-center justify-between cursor-pointer list-none p-5 hover:bg-[var(--color-stone)]">
+              <span class="text-[15.5px] font-medium">{f.q}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="transition-transform group-open:rotate-180">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="px-5 pb-5 text-[14px] text-[var(--color-muted-fg)] leading-relaxed">
+              {f.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="pricing-block"
+    heading="Be one of the first 100 brokers."
+    sub="Foundation pricing locked in for life. We're letting brokers in slowly — the earlier you join the list, the sooner you're in."
+    cta="Join the waitlist"
+  />
+</Base>

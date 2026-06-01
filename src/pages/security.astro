@@ -1,0 +1,107 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import EmailCapture from "../components/EmailCapture.astro";
+---
+
+<Base
+  title="Security & data — Settled"
+  description="Australian-hosted, encrypted at rest and in transit, ISO 27001 in progress. Built aggregator-grade from day one."
+>
+  <PageHero
+    eyebrow="Security & data"
+    title="Australian-hosted.<br/>Aggregator-grade. Quiet about it."
+    sub="Data in Sydney. Encrypted everywhere. Built for ASIC and the auditors."
+    source="page-security"
+    kitten={{
+      src: "/mascot/kitten-peeking.png",
+      width: 752,
+      height: 543,
+      style: "right: 56px; bottom: 24px; width: 200px; height: auto; transform-origin: bottom center; animation-delay: 1.0s;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+      <img
+        src="/mascot/kitten-purring.png"
+        alt=""
+        aria-hidden="true"
+        class="lg:hidden kitten-bob pointer-events-none select-none absolute"
+        style="right: 4px; bottom: -56px; width: 88px; height: auto; transform-origin: bottom center; animation-delay: 0.5s;"
+        width="943"
+        height="486"
+      />
+      {[
+        { v: "Sydney", l: "Hosted in ap-southeast-2. Your data never leaves Australia.", s: "ap-southeast-2. Never leaves AU." },
+        { v: "AES-256", l: "Encrypted at rest. TLS 1.3 in transit. End-to-end through the stack.", s: "At rest + TLS 1.3 in transit." },
+        { v: "ISO 27001", l: "Audit underway. SOC 2 Type II on the roadmap.", s: "Audit underway. SOC 2 next." },
+        { v: "Zero training", l: "We don't train any AI on your client data. Ever.", s: "No AI trained on client data." },
+      ].map((s) => (
+        <div class="card-flat p-6">
+          <div class="text-[28px] md:text-[36px] tracking-tight" style="font-family: var(--font-display); color: var(--color-primary);">{s.v}</div>
+          <p class="text-[13.5px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+            {s.s}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="swipe-row md:grid md:grid-cols-2 md:gap-6">
+      {[
+        { t: "Real-user attribution", d: "Every action — read, edit, send, sign — is attributed to a real authenticated user. No \"system\" wildcard entries. No shared logins (we make you give your assistant her own seat for free).", s: "Every action tied to a real user. No shared logins, no system wildcards." },
+        { t: "Broker-only signing", d: "BID sign-off is locked to broker-role users at the database level. Assistants can prepare every part of a BID record but cannot sign it. Enforced server-side, not just in the UI.", s: "BID sign-off locked to brokers at the database level. Server-enforced." },
+        { t: "Tamper-evident audit trail", d: "Hash-stamped activity log. Evidence pack export includes timestamps and content hashes for every linked artefact.", s: "Hash-stamped activity log. Evidence pack with timestamps and hashes." },
+        { t: "Australian data residency", d: "Database, file storage, processing — all in ap-southeast-2 (Sydney). Backups same region. No US data lake. No EU subprocessor.", s: "Database, files, backups — all in Sydney. No US lake, no EU subprocessor." },
+        { t: "AI providers, contractually", d: "Our agreements with model providers ensure zero retention and zero training on customer data. We can show you the contract.", s: "Zero retention, zero training. We can show you the contract." },
+        { t: "GDPR-ready, NDB-aligned", d: "Built to meet the Australian Privacy Act and Notifiable Data Breaches scheme. GDPR-aligned for clients with EU links.", s: "AU Privacy Act + NDB. GDPR-aligned for EU clients." },
+        { t: "Pen-tested before launch", d: "Independent third-party penetration test before each major release. Critical and high findings remediated before go-live.", s: "Independent third-party pen test before every major release." },
+        { t: "Backups & disaster recovery", d: "Point-in-time recovery, hourly snapshots, geo-redundant within Australia. RPO under 1 hour. RTO under 4 hours.", s: "Point-in-time recovery. RPO < 1 hour. RTO < 4 hours." },
+      ].map((f) => (
+        <div class="card-flat p-7">
+          <h3 class="text-[18px]" style="font-family: var(--font-display);">{f.t}</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-3 leading-relaxed">
+            {f.s}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="stone">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-14 items-center">
+      <div>
+        <p class="eyebrow">Compliance posture</p>
+        <h2 class="h-display-lg mt-3 md:mt-4">Built right, from day one.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-3 md:mt-5 leading-relaxed">
+          Most broker software bolted compliance on after the fact — and you can feel it. Settled is built compliance-first, because we'd rather build it right than build it twice.
+        </p>
+      </div>
+      <div class="space-y-3">
+        {[
+          { t: "ASIC Best Interests Duty", s: "BID record with reasoning, alternatives considered and conflicts disclosed — drafted as you work." },
+          { t: "Privacy Act 1988", s: "Lawful collection, consented use, secure storage, right to access and correct." },
+          { t: "Notifiable Data Breach scheme", s: "Detection, containment and notification workflows defined and rehearsed." },
+          { t: "AML/CTF", s: "ID verification flow integrated. Identity records linked to the deal." },
+          { t: "Aggregator agreements", s: "Compatible with major aggregator compliance frameworks (AFG, Connective, LMG, Loan Market, Choice)." },
+        ].map((c) => (
+          <div class="card-flat p-5">
+            <p class="text-[15px] font-medium">{c.t}</p>
+            <p class="text-[13px] text-[var(--color-muted-fg)] mt-1.5 leading-relaxed">{c.s}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="security-block"
+    heading="Want the full security overview?"
+    sub="Get on the early-access list — we'll send our security one-pager and arrange a call with the team."
+    cta="Get early access"
+  />
+</Base>

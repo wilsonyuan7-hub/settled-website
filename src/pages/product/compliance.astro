@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+import BrowserFrame from "../../components/BrowserFrame.astro";
+---
+
+<Base
+  title="Compliance & BID — Settled"
+  description="Best Interests Duty, audit trail, evidence pack. Built for ASIC. Quiet about it."
+>
+  <PageHero
+    eyebrow="Compliance & BID"
+    title="Built for ASIC.<br/>Quiet about it."
+    sub="Best Interests Duty, audit trail, file notes, evidence pack — all generated as you work, not bolted on at the end."
+    source="page-compliance"
+    kitten={{
+      src: "/mascot/kitten.png",
+      width: 492,
+      height: 581,
+      style: "right: 64px; bottom: 24px; width: 180px; height: auto; transform-origin: bottom center; animation-delay: 0.9s;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="lg:hidden flex justify-end mb-3 pr-2">
+      <img
+        src="/mascot/kitten-curious.png"
+        alt=""
+        aria-hidden="true"
+        width="643"
+        height="870"
+        class="kitten-bob pointer-events-none select-none"
+        style="width: 75px; height: auto; transform-origin: bottom center; animation-delay: 1s; opacity: 0.92;"
+      />
+    </div>
+    <BrowserFrame title="BID — Sarah Chen" url="app.settled.com.au/bid/sc-2026-001" tone="dark">
+      <div class="p-6 md:p-8 text-[#FAFAF7]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[oklch(0.65_0.01_80)] font-semibold">Best Interests Duty record</span>
+          <span class="pill" style="background: oklch(0.4 0.09 165); color: white; border-color: transparent;">Draft · awaiting Wilson</span>
+        </div>
+        <h3 class="text-[24px]" style="font-family: var(--font-display);">Sarah Chen — Refinance</h3>
+        <p class="text-[12.5px] text-[oklch(0.65_0.01_80)] mt-1">$640,000 · ANZ → Macquarie · BID drafted by agent</p>
+
+        <div class="hairline mt-5" style="background: #2a2a26;"></div>
+
+        <div class="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-5">
+          {[
+            { l: "Client objectives", v: "Lower repayments and offset facility for partner's salary." },
+            { l: "Loans considered", v: "ANZ Simplicity (current), CBA Wealth, Macquarie Basic, ING Mortgage Simplifier." },
+            { l: "Recommendation reasoning", v: "Macquarie Basic — 6.04% comp, full offset, no app fee. Saves $214/mo. Servicing meets policy." },
+            { l: "Why not the alternatives", v: "ING cheaper rate but no offset. CBA higher comp. ANZ retain offer not competitive." },
+            { l: "Conflicts disclosed", v: "Trail commission disclosed. No referral fee from this lender." },
+            { l: "Evidence pack", v: "14 items linked: 2 payslips, 6mo bank statements, ID, current loan statement, 4 lender quotes." },
+          ].map((s) => (
+            <div>
+              <p class="text-[10.5px] uppercase tracking-[0.12em] text-[oklch(0.65_0.01_80)] font-semibold">{s.l}</p>
+              <p class="text-[14px] text-[#FAFAF7] mt-1.5 leading-relaxed">{s.v}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="hairline mt-7" style="background: #2a2a26;"></div>
+
+        <div class="mt-5 flex items-center justify-between">
+          <p class="text-[11.5px] text-[oklch(0.65_0.01_80)]">
+            Drafted by <span class="text-[#FAFAF7] font-medium">BID agent</span> · 14 evidence items linked
+          </p>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-sm btn-secondary" style="border-color: #2a2a26; color: #FAFAF7;">Export pack</button>
+            <button class="btn btn-sm btn-teal">Review & sign</button>
+          </div>
+        </div>
+      </div>
+    </BrowserFrame>
+  </Section>
+
+  <Section>
+    <div class="swipe-row md:grid md:grid-cols-2 md:gap-6">
+      {[
+        { t: "BID built into the workflow", d: "Drafted as you work. Reasoning captured live." },
+        { t: "Audit trail with real users", d: "Every action attributed to a real user — Wilson, Sarah, agent. No ambiguous \"system\" entries.", d: "Every action attributed to a real user. No \"system\" entries." },
+        { t: "Evidence pack export, one click", d: "One-click PDF. Hash-stamped. Audit-ready." },
+        { t: "Broker-only signing", d: "Sign-off locked to broker-role users." },
+        { t: "Australian data residency", d: "Hosted in Sydney. Data stays in AU." },
+        { t: "Aggregator-grade in progress", d: "ISO 27001 underway. SOC 2 on the roadmap." },
+      ].map((f) => (
+        <div class="card-flat p-6">
+          <h3 class="text-[17px]" style="font-family: var(--font-display);">{f.t}</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+            {f.d}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="compliance-block"
+    heading="Audit-ready, the day you log in."
+    sub="Get on the early-access list — we'll show you the BID, audit trail and evidence pack on one of your real deals."
+    cta="Get early access"
+  />
+</Base>

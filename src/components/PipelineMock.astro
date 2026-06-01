@@ -1,0 +1,88 @@
+---
+const cols = [
+  {
+    name: "New leads",
+    count: 7,
+    tone: "stone",
+    cards: [
+      { name: "Priya Shah", note: "Refi · $640k · ANZ", time: "2m" },
+      { name: "James Okafor", note: "First home · $520k", time: "14m" },
+      { name: "Megan Lo", note: "Investment · $780k", time: "1h" },
+    ],
+  },
+  {
+    name: "Fact find",
+    count: 4,
+    tone: "amber",
+    cards: [
+      { name: "Sarah Chen", note: "Awaiting payslips", time: "Today" },
+      { name: "Daniel Tran", note: "Self-employed pack", time: "Yesterday" },
+    ],
+  },
+  {
+    name: "Submitted",
+    count: 6,
+    tone: "teal",
+    cards: [
+      { name: "Hugo Williams", note: "Macquarie · cond. approval", time: "2d" },
+      { name: "Lina Rossi", note: "CBA · awaiting val", time: "3d" },
+      { name: "Ben Patel", note: "ING · approved", time: "1w" },
+    ],
+  },
+  {
+    name: "Settling",
+    count: 2,
+    tone: "stone",
+    cards: [{ name: "Cooper Family", note: "Westpac · 14 May", time: "Wed" }],
+  },
+];
+
+const dotClass = (tone: string) =>
+  tone === "teal"
+    ? "bg-[var(--color-primary)]"
+    : tone === "amber"
+      ? "bg-[var(--color-amber)]"
+      : "bg-[var(--color-border-strong)]";
+---
+
+<div class="bg-[var(--color-background)] p-4 md:p-5">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    {
+      cols.map((col, i) => (
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class={`inline-block w-1.5 h-1.5 rounded-full ${dotClass(col.tone)}`} />
+              <span class="text-[12px] font-medium text-[var(--color-foreground)]">
+                {col.name}
+              </span>
+            </div>
+            <span class="text-[11px] text-[var(--color-muted-fg)] tabular">{col.count}</span>
+          </div>
+
+          {col.cards.map((c, idx) => (
+            <div
+              class="card-flat p-3"
+              style={`animation-delay: ${i * 80 + idx * 60}ms`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-[12.5px] font-medium">{c.name}</span>
+                <span class="text-[10.5px] text-[var(--color-muted-fg)] tabular">
+                  {c.time}
+                </span>
+              </div>
+              <p class="text-[11.5px] text-[var(--color-muted-fg)] mt-1">{c.note}</p>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            class="text-[11px] text-[var(--color-muted-fg)] py-2 px-2 text-left rounded-md border border-dashed border-[var(--color-border)] hover:bg-[var(--color-stone)] hover:text-[var(--color-foreground)]"
+          >
+            + Add deal
+          </button>
+        </div>
+      ))
+    }
+  </div>
+</div>

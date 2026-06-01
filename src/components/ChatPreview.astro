@@ -1,0 +1,43 @@
+---
+interface Props {
+  client?: string;
+  body?: string;
+  meta?: string;
+  tone?: "teal";
+}
+const {
+  client = "Sarah Chen",
+  body = "Hi Sarah, Wilson here from Ascend Broking — congrats, your conditional approval just came through with Macquarie at 6.04%. I'll send the next steps email shortly. — Wilson",
+  meta = "Est. 1 SMS · 187 chars · Drafted by Comms agent",
+} = Astro.props;
+---
+
+<div class="card-flat p-5 bg-[var(--color-stone)]">
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <span class="agent-pulse"></span>
+      <span class="text-[11.5px] uppercase tracking-[0.12em] text-[var(--color-muted-fg)] font-semibold">
+        Comms agent · draft
+      </span>
+    </div>
+    <span class="pill pill-teal">Awaiting your approval</span>
+  </div>
+
+  <p class="text-[11px] text-[var(--color-muted-fg)] mb-2 mono">To: {client} · 0412 ••• 391</p>
+
+  <div class="flex">
+    <div
+      class="max-w-[80%] rounded-2xl rounded-tl-md px-4 py-3 text-[14px] text-white bg-[var(--color-primary)] leading-relaxed"
+    >
+      {body}
+    </div>
+  </div>
+
+  <p class="text-[11px] text-[var(--color-muted-fg)] mt-3">{meta}</p>
+
+  <div class="mt-4 flex items-center gap-2">
+    <button class="btn btn-sm btn-teal flex-1">Approve & send</button>
+    <button class="btn btn-sm btn-secondary">Edit</button>
+    <button class="btn btn-sm btn-ghost">Skip</button>
+  </div>
+</div>

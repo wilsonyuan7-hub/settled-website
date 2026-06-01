@@ -1,0 +1,147 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+import AgentTile from "../../components/AgentTile.astro";
+import ChatPreview from "../../components/ChatPreview.astro";
+import BrowserFrame from "../../components/BrowserFrame.astro";
+---
+
+<Base
+  title="AI agents — Settled"
+  description="Comms, intake, BID, naming and retention agents that draft your work and wait for your approval."
+>
+  <PageHero
+    eyebrow="AI agents"
+    title="5 AI agents working alongside you."
+    sub="Settled agents draft. You decide. Every message lands in your Tasks queue first — never in a client's inbox without your approval."
+    source="page-agents"
+    kitten={{
+      src: "/mascot/kitten-lying.png",
+      width: 798,
+      height: 492,
+      style: "right: 56px; bottom: 24px; width: 240px; height: auto; transform-origin: bottom center; animation-delay: 0.7s;",
+    }}
+  />
+
+  <Section>
+    <div class="swipe-row md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4">
+      <AgentTile
+        name="Comms"
+        role="Drafts client SMS & email"
+        job="Drafts the message in your voice. Queues for your approval."
+        example={`"Hi Sarah, conditional approval came through with Macquarie."`}
+        tone="teal"
+        highlight={true}
+      />
+      <AgentTile
+        name="Intake"
+        role="Qualifies new leads"
+        job="Pulls the right info from an enquiry. Surfaces the questions worth asking."
+        example={`"Client on a 2-year contract — flag for serviceability check."`}
+        tone="amber"
+      />
+      <AgentTile
+        name="BID"
+        role="Drafts your Best Interests Duty record"
+        job="Captures your reasoning. Structures the doc. Leaves sign-off to you."
+        example={`"3 lenders considered. Macquarie Basic recommended for offset."`}
+        tone="indigo"
+      />
+      <AgentTile
+        name="Naming"
+        role="File & deal labels"
+        job="Renames the 14 versions of 'payslip-final-FINAL.pdf' into something findable."
+        example={`"chen-sarah-payslip-2026-08.pdf"`}
+        tone="rose"
+      />
+      <AgentTile
+        name="Retention"
+        role="Watches your back book"
+        job="Spots fixed-rate expiries and refi windows before the neighbour does."
+        example={`"Hugo Williams, fixed rate maturing 14 Aug."`}
+        tone="teal"
+      />
+      <AgentTile
+        name="Compliance"
+        role="Quietly assembles your evidence pack"
+        job="Every action attributed. Every artefact timestamped. One-click audit pack."
+        example={`"14 evidence items linked. Ready to export."`}
+        tone="neutral"
+      />
+    </div>
+    <div class="lg:hidden flex justify-start mt-6 pl-2">
+      <img
+        src="/mascot/kitten-curious.png"
+        alt=""
+        aria-hidden="true"
+        width="643"
+        height="870"
+        class="kitten-bob pointer-events-none select-none"
+        style="width: 80px; height: auto; transform-origin: bottom center; animation-delay: 0.9s; opacity: 0.92;"
+      />
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="stripe"
+    source="agents-mid"
+    heading="See your first draft in 60 seconds."
+    sub="Get on the early-access list and we'll spin up a Settled workspace with one of your real deals loaded."
+    cta="Get early access"
+  />
+
+  <Section tone="stone">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-14 items-center">
+      <div>
+        <p class="eyebrow">Always under your approval</p>
+        <h2 class="h-display-lg mt-4">No agent ever sends without you.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+          Every draft a Settled agent produces becomes a Task with your name on it. You see what's about to be sent, you can edit any word, then you press approve. The client never receives anything you haven't read.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {[
+            "Draft → Tasks → your review → send",
+            "Edit any word before it goes",
+            "Skip individual drafts without disabling the automation",
+            "Full audit trail: which agent, what it wrote, what you changed",
+          ].map((p) => (
+            <li class="flex items-start gap-3 text-[14.5px]">
+              <span class="mt-[7px] inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] flex-shrink-0"></span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ChatPreview />
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+      <div>
+        <p class="eyebrow">In your voice</p>
+        <h2 class="h-display-lg mt-4">Wilson sounds like Wilson. Sarah sounds like Sarah.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+          Settled learns how you write. Train on past sent emails.
+        </p>
+      </div>
+      <div>
+        <p class="eyebrow">Honest attribution</p>
+        <h2 class="h-display-lg mt-4">Drafted by an agent. Sent by a human.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-5 leading-relaxed">
+          Every message shows who actually approved it. No ghostwriting.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="agents-block"
+    heading="Stop writing the same email 142 times."
+    sub="The Comms agent drafts each one in your voice with the right loan, lender and repayment for that client. You press approve."
+    cta="Get early access"
+  />
+</Base>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  title?: string;
+  url?: string;
+  tone?: "default" | "dark";
+}
+const { title = "Settled", url = "app.settled.com.au", tone = "default" } = Astro.props;
+const isDark = tone === "dark";
+---
+
+<div
+  class={`rounded-2xl overflow-hidden ${isDark ? "bg-[#1A1A17]" : "bg-white"} border border-[var(--color-border)] shadow-[0_30px_80px_-30px_rgba(20,30,28,0.25),_0_4px_12px_-4px_rgba(20,30,28,0.08)]`}
+>
+  <div
+    class={`flex items-center gap-2 px-4 h-10 border-b ${isDark ? "border-[#2a2a26]" : "border-[var(--color-border)]"} ${isDark ? "bg-[#13130f]" : "bg-[var(--color-stone)]"}`}
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#E5524C]"></span>
+    <span class="w-2.5 h-2.5 rounded-full bg-[#F0B428]"></span>
+    <span class="w-2.5 h-2.5 rounded-full bg-[#46C75A]"></span>
+    <div class="ml-3 flex-1 flex justify-center">
+      <span
+        class={`text-[11.5px] mono px-3 py-1 rounded-md ${isDark ? "bg-[#1f1f1b] text-[#9a988e]" : "bg-white text-[var(--color-muted-fg)]"} border border-[var(--color-border)]`}
+      >
+        {url}
+      </span>
+    </div>
+    <span class="text-[11px] text-[var(--color-muted-fg)] hidden sm:inline-block w-12 text-right">{title}</span>
+  </div>
+  <div class={isDark ? "text-[#FAFAF7]" : ""}>
+    <slot />
+  </div>
+</div>

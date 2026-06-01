@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Settled — 30s hero</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafaf7;
+        --stone: #f1efe8;
+        --card: #ffffff;
+        --fg: #1a1a17;
+        --muted: #666661;
+        --primary: #0f6e56;
+        --primary-soft: #e6f1ec;
+        --primary-ink: #08493a;
+        --border: #e5e5e0;
+        --border-strong: #d4d2c6;
+        --amber: #ba7517;
+        --amber-soft: #f4ecda;
+        --rose: #a23254;
+        --rose-soft: #f4e2e8;
+        --indigo: #3d3e97;
+        --indigo-soft: #ebebf6;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--bg);
+        font-family: "Inter", system-ui, sans-serif;
+        color: var(--fg);
+      }
+      .display { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.025em; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .eyebrow {
+        font-size: 22px; text-transform: uppercase; letter-spacing: 0.18em;
+        font-weight: 600; color: var(--primary);
+      }
+      .grid-bg {
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(20,30,28,0.08) 1px, transparent 1px);
+        background-size: 32px 32px;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      .scene { position: absolute; inset: 0; }
+
+      /* ============================================================
+         Scene 1 — Logo intro
+         ============================================================ */
+      [data-composition-id="scene-1"] { background: var(--bg); }
+      [data-composition-id="scene-1"] .wrap {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        height: 100%;
+      }
+      [data-composition-id="scene-1"] .logo-row {
+        display: inline-flex; align-items: center; gap: 28px; opacity: 0;
+      }
+      [data-composition-id="scene-1"] .mark {
+        width: 140px; height: 140px; border-radius: 32px;
+        background: var(--fg); display: inline-flex; align-items: center; justify-content: center;
+        color: var(--bg); font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 100px;
+        letter-spacing: -0.04em; transform: scale(0.7);
+      }
+      [data-composition-id="scene-1"] .word {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 140px;
+        letter-spacing: -0.03em; color: var(--fg);
+      }
+      [data-composition-id="scene-1"] .word .dot { color: var(--primary); }
+      [data-composition-id="scene-1"] .tag {
+        margin-top: 36px; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+        font-size: 48px; letter-spacing: -0.02em; color: var(--muted);
+        text-align: center; opacity: 0;
+      }
+      [data-composition-id="scene-1"] .tag .accent { color: var(--primary); font-style: italic; }
+
+      /* ============================================================
+         Scene 2 — Leads in
+         ============================================================ */
+      [data-composition-id="scene-2"] { background: var(--bg); }
+      [data-composition-id="scene-2"] .canvas {
+        display: grid; grid-template-columns: 380px 1fr; height: 100%; gap: 64px;
+        padding: 80px 96px; align-items: center;
+      }
+      [data-composition-id="scene-2"] .sources { display: flex; flex-direction: column; gap: 20px; }
+      [data-composition-id="scene-2"] .source-card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+        padding: 22px 24px; opacity: 0; transform: translateX(-20px);
+        box-shadow: 0 14px 32px -16px rgba(20,30,28,0.18);
+      }
+      [data-composition-id="scene-2"] .src-head {
+        display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+      }
+      [data-composition-id="scene-2"] .src-icon {
+        width: 36px; height: 36px; border-radius: 8px; display: inline-flex;
+        align-items: center; justify-content: center; color: white; font-size: 16px;
+        font-weight: 700;
+      }
+      [data-composition-id="scene-2"] .src-fb { background: #1877F2; }
+      [data-composition-id="scene-2"] .src-form { background: var(--primary); }
+      [data-composition-id="scene-2"] .src-label { font-size: 18px; font-weight: 600; }
+      [data-composition-id="scene-2"] .src-meta { font-size: 14px; color: var(--muted); }
+      [data-composition-id="scene-2"] .arrow {
+        position: absolute; top: 50%; left: 460px; width: 80px; height: 4px;
+        background: var(--primary); transform: translateY(-50%) scaleX(0); transform-origin: left;
+        opacity: 0; border-radius: 999px;
+      }
+      [data-composition-id="scene-2"] .arrow::after {
+        content: ""; position: absolute; right: -10px; top: -8px;
+        border-left: 16px solid var(--primary);
+        border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+      }
+      [data-composition-id="scene-2"] .pipeline {
+        background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+        padding: 24px; height: 720px;
+        box-shadow: 0 24px 60px -28px rgba(20,30,28,0.22);
+      }
+      [data-composition-id="scene-2"] .pipe-head {
+        display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      [data-composition-id="scene-2"] .pipe-title {
+        font-size: 26px; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+      }
+      [data-composition-id="scene-2"] .pipe-counter {
+        background: var(--primary-soft); color: var(--primary-ink);
+        padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      }
+      [data-composition-id="scene-2"] .lead-list { padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+      [data-composition-id="scene-2"] .lead {
+        display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+        opacity: 0; transform: translateX(40px);
+      }
+      [data-composition-id="scene-2"] .lead .dot {
+        width: 10px; height: 10px; border-radius: 999px; background: var(--primary); flex-shrink: 0;
+      }
+      [data-composition-id="scene-2"] .lead .name { font-size: 18px; font-weight: 500; min-width: 200px; }
+      [data-composition-id="scene-2"] .lead .meta { font-size: 14px; color: var(--muted); flex: 1; }
+      [data-composition-id="scene-2"] .lead .tag {
+        font-size: 12px; padding: 4px 10px; border-radius: 6px;
+        background: var(--primary-soft); color: var(--primary); font-weight: 600;
+      }
+
+      /* ============================================================
+         Scene 3 — AI agents at work
+         ============================================================ */
+      [data-composition-id="scene-3"] { background: var(--bg); }
+      [data-composition-id="scene-3"] .canvas {
+        padding: 80px 96px; height: 100%; display: flex; flex-direction: column;
+      }
+      [data-composition-id="scene-3"] .head {
+        display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+      }
+      [data-composition-id="scene-3"] .head h2 {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 56px;
+        letter-spacing: -0.025em;
+      }
+      [data-composition-id="scene-3"] .head h2 .accent { color: var(--primary); font-style: italic; }
+      [data-composition-id="scene-3"] .grid {
+        flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      }
+      [data-composition-id="scene-3"] .agent-card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 28px; opacity: 0; transform: translateY(28px);
+        box-shadow: 0 20px 40px -24px rgba(20,30,28,0.18);
+        position: relative; overflow: hidden;
+      }
+      [data-composition-id="scene-3"] .agent-card::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      }
+      [data-composition-id="scene-3"] .agent-card.teal::before { background: var(--primary); }
+      [data-composition-id="scene-3"] .agent-card.amber::before { background: var(--amber); }
+      [data-composition-id="scene-3"] .agent-card.indigo::before { background: var(--indigo); }
+      [data-composition-id="scene-3"] .ag-head {
+        display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+      }
+      [data-composition-id="scene-3"] .ag-icon {
+        width: 48px; height: 48px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: white; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px;
+      }
+      [data-composition-id="scene-3"] .agent-card.teal .ag-icon { background: linear-gradient(135deg, oklch(0.7 0.12 165), oklch(0.45 0.09 165)); }
+      [data-composition-id="scene-3"] .agent-card.amber .ag-icon { background: linear-gradient(135deg, oklch(0.78 0.12 70), oklch(0.5 0.12 60)); }
+      [data-composition-id="scene-3"] .agent-card.indigo .ag-icon { background: linear-gradient(135deg, oklch(0.7 0.13 270), oklch(0.42 0.12 270)); }
+      [data-composition-id="scene-3"] .ag-name {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 26px;
+      }
+      [data-composition-id="scene-3"] .ag-role {
+        font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+        font-weight: 600; margin-top: 2px;
+      }
+      [data-composition-id="scene-3"] .ag-body { font-size: 16px; color: var(--muted); line-height: 1.5; }
+      [data-composition-id="scene-3"] .ag-quote {
+        margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+        background: var(--bg); border-left: 3px solid;
+        font-size: 15px; color: var(--fg); line-height: 1.5; font-style: italic;
+        opacity: 0; transform: translateY(8px);
+      }
+      [data-composition-id="scene-3"] .agent-card.teal .ag-quote { border-color: var(--primary); }
+      [data-composition-id="scene-3"] .agent-card.amber .ag-quote { border-color: var(--amber); }
+      [data-composition-id="scene-3"] .agent-card.indigo .ag-quote { border-color: var(--indigo); }
+      [data-composition-id="scene-3"] .ag-cta {
+        margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 16px; border-radius: 8px; background: var(--fg); color: white;
+        font-size: 14px; font-weight: 500; opacity: 0; transform: scale(0.95);
+      }
+      [data-composition-id="scene-3"] .agent-card.teal .ag-cta { background: var(--primary); }
+
+      /* ============================================================
+         Scene 4 — Inbox in the deal
+         ============================================================ */
+      [data-composition-id="scene-4"] { background: var(--bg); }
+      [data-composition-id="scene-4"] .canvas {
+        padding: 60px 96px; height: 100%; display: flex; flex-direction: column;
+      }
+      [data-composition-id="scene-4"] .head {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 56px;
+        letter-spacing: -0.025em; opacity: 0; transform: translateY(20px);
+        margin-bottom: 32px;
+      }
+      [data-composition-id="scene-4"] .head .accent { color: var(--primary); font-style: italic; }
+      [data-composition-id="scene-4"] .deal {
+        flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px -30px rgba(20,30,28,0.22);
+        opacity: 0; transform: translateY(24px);
+      }
+      [data-composition-id="scene-4"] .deal-head {
+        padding: 22px 28px; border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      [data-composition-id="scene-4"] .dh-title { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 28px; }
+      [data-composition-id="scene-4"] .dh-meta { font-size: 14px; color: var(--muted); margin-top: 2px; }
+      [data-composition-id="scene-4"] .dh-pill {
+        background: var(--primary-soft); color: var(--primary-ink);
+        padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      }
+      [data-composition-id="scene-4"] .tabs {
+        display: flex; padding: 0 28px; border-bottom: 1px solid var(--border); gap: 4px;
+      }
+      [data-composition-id="scene-4"] .tab {
+        padding: 14px 16px; font-size: 16px; color: var(--muted); border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      [data-composition-id="scene-4"] .tab.active {
+        color: var(--fg); border-color: var(--fg); font-weight: 500;
+      }
+      [data-composition-id="scene-4"] .tab .badge {
+        margin-left: 8px; background: var(--primary-soft); color: var(--primary-ink);
+        padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      }
+      [data-composition-id="scene-4"] .inbox { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+      [data-composition-id="scene-4"] .email {
+        display: grid; grid-template-columns: 36px 1fr auto; gap: 16px; align-items: start;
+        padding: 18px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+        opacity: 0; transform: translateX(20px);
+      }
+      [data-composition-id="scene-4"] .email.unread { background: var(--primary-soft); border-color: var(--primary); }
+      [data-composition-id="scene-4"] .em-avatar {
+        width: 36px; height: 36px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--stone); color: var(--fg); font-weight: 600; font-size: 14px;
+      }
+      [data-composition-id="scene-4"] .em-from { font-size: 15px; font-weight: 600; }
+      [data-composition-id="scene-4"] .em-subject { font-size: 15px; color: var(--fg); margin-top: 2px; }
+      [data-composition-id="scene-4"] .em-snippet { font-size: 13px; color: var(--muted); margin-top: 4px; }
+      [data-composition-id="scene-4"] .em-time { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+      /* ============================================================
+         Scene 5 — Docs + BID + folders
+         ============================================================ */
+      [data-composition-id="scene-5"] { background: var(--bg); }
+      [data-composition-id="scene-5"] .canvas {
+        padding: 60px 96px; height: 100%; display: flex; flex-direction: column;
+      }
+      [data-composition-id="scene-5"] .head {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 56px;
+        letter-spacing: -0.025em; opacity: 0; transform: translateY(20px);
+        margin-bottom: 32px;
+      }
+      [data-composition-id="scene-5"] .head .accent { color: var(--primary); font-style: italic; }
+      [data-composition-id="scene-5"] .grid {
+        flex: 1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px;
+      }
+      [data-composition-id="scene-5"] .panel {
+        background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 24px; opacity: 0; transform: translateY(20px);
+        box-shadow: 0 20px 50px -28px rgba(20,30,28,0.2);
+      }
+      [data-composition-id="scene-5"] .panel-head {
+        display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
+      }
+      [data-composition-id="scene-5"] .panel-title {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px;
+      }
+      [data-composition-id="scene-5"] .panel-pill {
+        font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600;
+        background: var(--primary-soft); color: var(--primary-ink);
+      }
+      [data-composition-id="scene-5"] .doc {
+        display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+        margin-bottom: 8px; opacity: 0; transform: translateX(-12px);
+      }
+      [data-composition-id="scene-5"] .doc .check {
+        width: 22px; height: 22px; border-radius: 999px; background: var(--primary);
+        display: inline-flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;
+      }
+      [data-composition-id="scene-5"] .doc .name { font-size: 14px; font-weight: 500; flex: 1; }
+      [data-composition-id="scene-5"] .doc .old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+      [data-composition-id="scene-5"] .doc .new { font-size: 13px; color: var(--primary); font-weight: 600; }
+      [data-composition-id="scene-5"] .bid {
+        font-size: 14px; line-height: 1.6; color: var(--fg);
+      }
+      [data-composition-id="scene-5"] .bid .label {
+        display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+        color: var(--muted); font-weight: 600; margin-top: 14px; margin-bottom: 4px;
+      }
+      [data-composition-id="scene-5"] .bid .label:first-child { margin-top: 0; }
+      [data-composition-id="scene-5"] .bid .typing {
+        display: inline-block; opacity: 0;
+      }
+      [data-composition-id="scene-5"] .bid-cta {
+        margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 18px; border-radius: 10px;
+        background: var(--indigo); color: white; font-size: 14px; font-weight: 500;
+        opacity: 0; transform: translateY(8px);
+      }
+
+      /* ============================================================
+         Scene 6 — Automated nurture / stats
+         ============================================================ */
+      [data-composition-id="scene-6"] { background: var(--bg); }
+      [data-composition-id="scene-6"] .canvas {
+        padding: 60px 96px; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      [data-composition-id="scene-6"] .head {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 64px;
+        letter-spacing: -0.025em; text-align: center; opacity: 0; transform: translateY(20px);
+        max-width: 1200px; margin-bottom: 56px;
+      }
+      [data-composition-id="scene-6"] .head .accent { color: var(--primary); font-style: italic; }
+      [data-composition-id="scene-6"] .stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+        width: 100%; max-width: 1500px;
+      }
+      [data-composition-id="scene-6"] .stat {
+        background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+        padding: 36px 32px; opacity: 0; transform: translateY(24px);
+        box-shadow: 0 20px 50px -28px rgba(20,30,28,0.18);
+      }
+      [data-composition-id="scene-6"] .stat-num {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 96px;
+        letter-spacing: -0.04em; line-height: 1; color: var(--primary);
+      }
+      [data-composition-id="scene-6"] .stat-label {
+        font-size: 18px; color: var(--fg); margin-top: 12px; font-weight: 500;
+      }
+      [data-composition-id="scene-6"] .stat-sub {
+        font-size: 14px; color: var(--muted); margin-top: 4px;
+      }
+
+      /* ============================================================
+         Scene 7 — Final CTA
+         ============================================================ */
+      [data-composition-id="scene-7"] { background: var(--bg); }
+      [data-composition-id="scene-7"] .canvas {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        height: 100%; padding: 60px 120px; text-align: center;
+      }
+      [data-composition-id="scene-7"] .logo {
+        display: inline-flex; align-items: center; gap: 24px; opacity: 0; transform: scale(0.92);
+      }
+      [data-composition-id="scene-7"] .mark {
+        width: 96px; height: 96px; border-radius: 22px;
+        background: var(--fg); display: inline-flex; align-items: center; justify-content: center;
+        color: var(--bg); font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 70px;
+        letter-spacing: -0.04em;
+      }
+      [data-composition-id="scene-7"] .word {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 96px;
+        letter-spacing: -0.03em; color: var(--fg);
+      }
+      [data-composition-id="scene-7"] .word .dot { color: var(--primary); }
+      [data-composition-id="scene-7"] .tag {
+        margin-top: 28px; font-size: 32px; color: var(--muted); opacity: 0;
+        transform: translateY(12px);
+      }
+      [data-composition-id="scene-7"] .cta {
+        margin-top: 40px; display: inline-flex; align-items: center; gap: 14px;
+        padding: 22px 36px; border-radius: 16px;
+        background: var(--fg); color: white; font-size: 26px; font-weight: 500;
+        opacity: 0; transform: translateY(12px);
+      }
+      [data-composition-id="scene-7"] .url {
+        margin-top: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 22px; color: var(--muted); opacity: 0; transform: translateY(8px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="34.4"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="grid-bg"></div>
+
+      <!-- Scene 1: Logo + hook (0–4.6s) — "Meet Settled. The CRM your brokerage actually wants to open." -->
+      <div id="scene-1" class="scene clip" data-composition-id="scene-1"
+        data-start="0" data-duration="4.6" data-track-index="1">
+        <div class="wrap">
+          <div class="logo-row">
+            <div class="mark">S</div>
+            <div class="word">Settled<span class="dot">.</span></div>
+          </div>
+          <p class="tag">The CRM your brokerage <span class="accent">actually</span> wants to open.</p>
+        </div>
+      </div>
+
+      <!-- Scene 2: Leads in (4.6–9.2s) — "Facebook ads, webform leads — straight into your pipeline." -->
+      <div id="scene-2" class="scene clip" data-composition-id="scene-2"
+        data-start="4.6" data-duration="4.6" data-track-index="1">
+        <div class="canvas" style="position: relative;">
+          <div class="sources">
+            <div class="source-card s-fb">
+              <div class="src-head">
+                <div class="src-icon src-fb">f</div>
+                <div>
+                  <div class="src-label">Facebook ads</div>
+                  <div class="src-meta">Lead form · auto-routed</div>
+                </div>
+              </div>
+              <div class="src-meta">"First home buyer · Sydney · pre-approval"</div>
+            </div>
+            <div class="source-card s-form">
+              <div class="src-head">
+                <div class="src-icon src-form">⌘</div>
+                <div>
+                  <div class="src-label">Webform</div>
+                  <div class="src-meta">ascendbroking.com.au/enquire</div>
+                </div>
+              </div>
+              <div class="src-meta">3 new this hour</div>
+            </div>
+          </div>
+
+          <div class="arrow"></div>
+
+          <div class="pipeline">
+            <div class="pipe-head">
+              <div class="pipe-title">New leads</div>
+              <div class="pipe-counter">+3 new</div>
+            </div>
+            <div class="lead-list">
+              <div class="lead l1">
+                <span class="dot"></span>
+                <div class="name">Priya Shah</div>
+                <div class="meta">Refinance · $640k · ANZ</div>
+                <span class="tag">Facebook</span>
+              </div>
+              <div class="lead l2">
+                <span class="dot"></span>
+                <div class="name">James Okafor</div>
+                <div class="meta">First home buyer · $520k</div>
+                <span class="tag">Facebook</span>
+              </div>
+              <div class="lead l3">
+                <span class="dot"></span>
+                <div class="name">Megan Lo</div>
+                <div class="meta">Investment · $780k</div>
+                <span class="tag">Webform</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: AI agents (9.2–14.1s) — "AI agents qualify them, draft your follow-ups, keep clients warm." -->
+      <div id="scene-3" class="scene clip" data-composition-id="scene-3"
+        data-start="9.2" data-duration="4.9" data-track-index="1">
+        <div class="canvas">
+          <div class="head">
+            <h2>AI agents <span class="accent">do the work.</span> You approve.</h2>
+          </div>
+          <div class="grid">
+            <div class="agent-card teal">
+              <div class="ag-head">
+                <div class="ag-icon">C</div>
+                <div>
+                  <div class="ag-name">Comms agent</div>
+                  <div class="ag-role">Drafts SMS &amp; email</div>
+                </div>
+              </div>
+              <p class="ag-body">Reads the deal. Writes the message. In your voice.</p>
+              <p class="ag-quote">"Hi Sarah, congrats — your conditional approval came through with Macquarie at 6.04%."</p>
+              <div class="ag-cta">Approve &amp; send →</div>
+            </div>
+
+            <div class="agent-card amber">
+              <div class="ag-head">
+                <div class="ag-icon">I</div>
+                <div>
+                  <div class="ag-name">Intake agent</div>
+                  <div class="ag-role">Qualifies new leads</div>
+                </div>
+              </div>
+              <p class="ag-body">Pulls clean data from the enquiry. Flags what matters.</p>
+              <p class="ag-quote">"3 new leads from Facebook campaign. 2 ready for fact find."</p>
+            </div>
+
+            <div class="agent-card indigo">
+              <div class="ag-head">
+                <div class="ag-icon">R</div>
+                <div>
+                  <div class="ag-name">Retention agent</div>
+                  <div class="ag-role">Watches your back book</div>
+                </div>
+              </div>
+              <p class="ag-body">Spots fixed-rate expiries before your client's neighbour does.</p>
+              <p class="ag-quote">"Hugo Williams — fixed rate maturing 14 Aug. Comp rates ready."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: Inbox inside the deal (14.1–17.0s) — "Your inbox lives inside the deal." -->
+      <div id="scene-4" class="scene clip" data-composition-id="scene-4"
+        data-start="14.1" data-duration="2.9" data-track-index="1">
+        <div class="canvas">
+          <h2 class="head">Your inbox lives <span class="accent">inside the deal</span>.</h2>
+          <div class="deal">
+            <div class="deal-head">
+              <div>
+                <div class="dh-title">Sarah Chen — Refinance</div>
+                <div class="dh-meta">$640,000 · ANZ → Macquarie</div>
+              </div>
+              <div class="dh-pill">Submitted</div>
+            </div>
+            <div class="tabs">
+              <div class="tab">Activity</div>
+              <div class="tab active">Inbox <span class="badge">3</span></div>
+              <div class="tab">Docs</div>
+              <div class="tab">BID</div>
+              <div class="tab">Lenders</div>
+            </div>
+            <div class="inbox">
+              <div class="email e1 unread">
+                <div class="em-avatar">M</div>
+                <div>
+                  <div class="em-from">Macquarie Bank</div>
+                  <div class="em-subject">Conditional approval — SC-2026-001</div>
+                  <div class="em-snippet">Pleased to advise approval of your application for $640,000 subject to…</div>
+                </div>
+                <div class="em-time">9:42 AM</div>
+              </div>
+              <div class="email e2">
+                <div class="em-avatar">S</div>
+                <div>
+                  <div class="em-from">Sarah Chen</div>
+                  <div class="em-subject">Re: Property valuation booking</div>
+                  <div class="em-snippet">Thanks Wilson. Friday 10am works for me. The agent will let me know…</div>
+                </div>
+                <div class="em-time">Yesterday</div>
+              </div>
+              <div class="email e3">
+                <div class="em-avatar">A</div>
+                <div>
+                  <div class="em-from">ANZ — Discharge team</div>
+                  <div class="em-subject">Discharge authority received</div>
+                  <div class="em-snippet">We have received the discharge authority for loan ending 4291…</div>
+                </div>
+                <div class="em-time">Mon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 5: Docs + BID (17.0–21.4s) — "Documents review themselves. Best Interests Duty drafts itself." -->
+      <div id="scene-5" class="scene clip" data-composition-id="scene-5"
+        data-start="17.0" data-duration="4.4" data-track-index="1">
+        <div class="canvas">
+          <h2 class="head">Docs sort themselves. <span class="accent">BID drafts itself.</span></h2>
+          <div class="grid">
+            <div class="panel docs">
+              <div class="panel-head">
+                <div class="panel-title">Naming agent · folders</div>
+                <div class="panel-pill">14 renamed</div>
+              </div>
+              <div class="doc d1">
+                <span class="check">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M3 5.5l1.8 1.8L8 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="old">payslip-final-FINAL2.pdf</div>
+                  <div class="new">chen-sarah-payslip-2026-08.pdf</div>
+                </div>
+              </div>
+              <div class="doc d2">
+                <span class="check">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M3 5.5l1.8 1.8L8 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="old">drivers licence scan.jpg</div>
+                  <div class="new">chen-sarah-id-licence.jpg</div>
+                </div>
+              </div>
+              <div class="doc d3">
+                <span class="check">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M3 5.5l1.8 1.8L8 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="old">bank statements.pdf</div>
+                  <div class="new">chen-sarah-bank-statements-6mo.pdf</div>
+                </div>
+              </div>
+              <div class="doc d4">
+                <span class="check">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M3 5.5l1.8 1.8L8 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="old">Untitled.pdf</div>
+                  <div class="new">chen-sarah-loan-statement-anz.pdf</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel bid-panel">
+              <div class="panel-head">
+                <div class="panel-title">BID agent · drafting</div>
+                <div class="panel-pill">14 evidence items</div>
+              </div>
+              <div class="bid">
+                <span class="label">Client objectives</span>
+                <span class="typing t1">Lower repayments and offset facility for partner's salary.</span>
+
+                <span class="label">Loans considered</span>
+                <span class="typing t2">ANZ Simplicity, CBA Wealth, Macquarie Basic, ING Mortgage Simplifier.</span>
+
+                <span class="label">Recommendation reasoning</span>
+                <span class="typing t3">Macquarie Basic — 6.04% comp, full offset, no app fee. Saves $214/mo.</span>
+              </div>
+              <div class="bid-cta">Review &amp; sign →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 6: Stats / nurture (21.4–27.2s) — "Automated emails for nurture. Fewer clients lost. More deals settled." -->
+      <div id="scene-6" class="scene clip" data-composition-id="scene-6"
+        data-start="21.4" data-duration="5.8" data-track-index="1">
+        <div class="canvas">
+          <h2 class="head">Automated nurture. <span class="accent">Less churn. More settled.</span></h2>
+          <div class="stats">
+            <div class="stat s1">
+              <div class="stat-num">142</div>
+              <div class="stat-label">Clients re-engaged</div>
+              <div class="stat-sub">Personalised drafts, your approval</div>
+            </div>
+            <div class="stat s2">
+              <div class="stat-num">38%</div>
+              <div class="stat-label">Higher reply rate</div>
+              <div class="stat-sub">vs. cold drip campaigns</div>
+            </div>
+            <div class="stat s3">
+              <div class="stat-num">9 / qtr</div>
+              <div class="stat-label">Saved deals</div>
+              <div class="stat-sub">Cold-lead nudge alone</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 7: Logo + CTA (27.2–34.4s) — "Agentic everything. Built for Australian brokers. Settled. Get early access today." -->
+      <div id="scene-7" class="scene clip" data-composition-id="scene-7"
+        data-start="27.2" data-duration="7.2" data-track-index="1">
+        <div class="canvas">
+          <div class="logo">
+            <div class="mark">S</div>
+            <div class="word">Settled<span class="dot">.</span></div>
+          </div>
+          <p class="tag">Agentic everything. Built for Australian brokers.</p>
+          <div class="cta">Get early access →</div>
+          <div class="url">settled.com.au</div>
+        </div>
+      </div>
+
+      <!-- Voiceover (Addison energy AU female) mixed with CRM Confetti
+           background music. Pre-mixed offline via ffmpeg so levels are
+           stable; scene timings below are aligned to natural pauses in
+           Addison's delivery (extracted via ffmpeg silencedetect). -->
+      <audio
+        id="voiceover"
+        src="assets/mixed.mp3"
+        data-start="0"
+        data-duration="34.4"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <!-- ====================================================
+         TIMELINES
+         ==================================================== -->
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      /* Scene 1 */
+      (function () {
+        const r = '[data-composition-id="scene-1"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .logo-row', { opacity: 0 });
+        tl.set(r + ' .mark', { scale: 0.7 });
+        tl.set(r + ' .tag', { opacity: 0, y: 14 });
+        tl.to(r + ' .logo-row', { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.1);
+        tl.to(r + ' .mark', { scale: 1, duration: 0.6, ease: 'back.out(1.4)' }, 0.1);
+        tl.to(r + ' .tag', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.9);
+        tl.to([r + ' .logo-row', r + ' .tag'], { opacity: 0, duration: 0.35, ease: 'power2.in' }, 4.2);
+        window.__timelines['scene-1'] = tl;
+      })();
+
+      /* Scene 2 */
+      (function () {
+        const r = '[data-composition-id="scene-2"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .source-card', { opacity: 0, x: -20 });
+        tl.set(r + ' .arrow', { scaleX: 0, opacity: 0 });
+        tl.set(r + ' .lead', { opacity: 0, x: 40 });
+
+        tl.to(r + ' .s-fb', { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 0.1);
+        tl.to(r + ' .s-form', { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 0.35);
+        tl.to(r + ' .arrow', { opacity: 1, scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.85);
+        tl.to(r + ' .l1', { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.25);
+        tl.to(r + ' .l2', { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.55);
+        tl.to(r + ' .l3', { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.85);
+        tl.to(r + ' .pipe-counter', {
+          scale: 1.15, duration: 0.25, ease: 'sine.out', yoyo: true, repeat: 1
+        }, 2.0);
+        tl.to([r + ' .source-card', r + ' .arrow', r + ' .pipeline'], {
+          opacity: 0, duration: 0.35, ease: 'power2.in'
+        }, 4.2);
+        window.__timelines['scene-2'] = tl;
+      })();
+
+      /* Scene 3 */
+      (function () {
+        const r = '[data-composition-id="scene-3"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .head', { opacity: 0, y: 20 });
+        tl.set(r + ' .agent-card', { opacity: 0, y: 28 });
+        tl.set(r + ' .ag-quote', { opacity: 0, y: 8 });
+        tl.set(r + ' .ag-cta', { opacity: 0, scale: 0.95 });
+
+        tl.to(r + ' .head', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.05);
+        tl.to(r + ' .agent-card', {
+          opacity: 1, y: 0, duration: 0.55, stagger: 0.15, ease: 'power3.out'
+        }, 0.5);
+        tl.to(r + ' .agent-card.teal .ag-quote', { opacity: 1, y: 0, duration: 0.4 }, 1.55);
+        tl.to(r + ' .agent-card.amber .ag-quote', { opacity: 1, y: 0, duration: 0.4 }, 1.85);
+        tl.to(r + ' .agent-card.indigo .ag-quote', { opacity: 1, y: 0, duration: 0.4 }, 2.15);
+        tl.to(r + ' .ag-cta', { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, 2.6);
+        tl.to([r + ' .head', r + ' .agent-card'], {
+          opacity: 0, duration: 0.35, ease: 'power2.in'
+        }, 4.5);
+        window.__timelines['scene-3'] = tl;
+      })();
+
+      /* Scene 4 — compressed to 2.9s window */
+      (function () {
+        const r = '[data-composition-id="scene-4"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .head', { opacity: 0, y: 20 });
+        tl.set(r + ' .deal', { opacity: 0, y: 24 });
+        tl.set(r + ' .email', { opacity: 0, x: 20 });
+
+        tl.to(r + ' .head', { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.05);
+        tl.to(r + ' .deal', { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.3);
+        tl.to(r + ' .email', {
+          opacity: 1, x: 0, duration: 0.32, stagger: 0.12, ease: 'power3.out'
+        }, 0.7);
+        tl.to([r + ' .head', r + ' .deal'], {
+          opacity: 0, duration: 0.3, ease: 'power2.in'
+        }, 2.55);
+        window.__timelines['scene-4'] = tl;
+      })();
+
+      /* Scene 5 */
+      (function () {
+        const r = '[data-composition-id="scene-5"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .head', { opacity: 0, y: 20 });
+        tl.set(r + ' .panel', { opacity: 0, y: 20 });
+        tl.set(r + ' .doc', { opacity: 0, x: -12 });
+        tl.set(r + ' .typing', { opacity: 0 });
+        tl.set(r + ' .bid-cta', { opacity: 0, y: 8 });
+
+        tl.to(r + ' .head', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.05);
+        tl.to(r + ' .panel', { opacity: 1, y: 0, duration: 0.5, stagger: 0.15, ease: 'power3.out' }, 0.4);
+        tl.to(r + ' .doc', { opacity: 1, x: 0, duration: 0.32, stagger: 0.12, ease: 'power3.out' }, 1.0);
+        tl.to(r + ' .t1', { opacity: 1, duration: 0.4 }, 1.4);
+        tl.to(r + ' .t2', { opacity: 1, duration: 0.4 }, 1.9);
+        tl.to(r + ' .t3', { opacity: 1, duration: 0.4 }, 2.4);
+        tl.to(r + ' .bid-cta', { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 3.0);
+        tl.to([r + ' .head', r + ' .panel'], {
+          opacity: 0, duration: 0.35, ease: 'power2.in'
+        }, 4.0);
+        window.__timelines['scene-5'] = tl;
+      })();
+
+      /* Scene 6 */
+      (function () {
+        const r = '[data-composition-id="scene-6"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .head', { opacity: 0, y: 20 });
+        tl.set(r + ' .stat', { opacity: 0, y: 24 });
+
+        tl.to(r + ' .head', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.05);
+        tl.to(r + ' .stat', {
+          opacity: 1, y: 0, duration: 0.5, stagger: 0.18, ease: 'back.out(1.2)'
+        }, 0.5);
+        // Number counter feel — pulse the stat numbers
+        tl.to(r + ' .stat-num', {
+          scale: 1.05, duration: 0.3, ease: 'sine.out', stagger: 0.18, yoyo: true, repeat: 1
+        }, 1.3);
+        tl.to([r + ' .head', r + ' .stat'], {
+          opacity: 0, duration: 0.35, ease: 'power2.in'
+        }, 5.4);
+        window.__timelines['scene-6'] = tl;
+      })();
+
+      /* Scene 7 — final logo + CTA. Hold the end-frame for the full
+         6s scene window so the video ends ON the logo, not on a blank. */
+      (function () {
+        const r = '[data-composition-id="scene-7"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.set(r + ' .logo', { opacity: 0, scale: 0.92 });
+        tl.set(r + ' .tag', { opacity: 0, y: 12 });
+        tl.set(r + ' .cta', { opacity: 0, y: 12 });
+        tl.set(r + ' .url', { opacity: 0, y: 8 });
+
+        tl.to(r + ' .logo', { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.3)' }, 0.1);
+        tl.to(r + ' .tag', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.7);
+        tl.to(r + ' .cta', { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.5)' }, 1.1);
+        tl.to(r + ' .url', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 1.5);
+
+        // Pulse the CTA gently a couple of times while the end-card
+        // holds, so the screen doesn't feel frozen.
+        tl.to(r + ' .cta', {
+          scale: 1.04, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 1,
+        }, 2.2);
+
+        // Hold the timeline open for the full 7.2s scene window.
+        tl.to({}, { duration: 5.2 }, 1.9);
+        window.__timelines['scene-7'] = tl;
+      })();
+
+      /* Main */
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 34 });
+        window.__timelines['main'] = tl;
+      })();
+    </script>
+  </body>
+</html>

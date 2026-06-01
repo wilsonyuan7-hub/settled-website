@@ -1,0 +1,20 @@
+---
+interface Props {
+  tone?: "default" | "stone" | "dark";
+  spacing?: "default" | "tight";
+}
+const { tone = "default", spacing = "default" } = Astro.props;
+const bg =
+  tone === "stone"
+    ? "bg-[var(--color-stone)] border-y border-[var(--color-border)]"
+    : tone === "dark"
+      ? "bg-[#13130f] text-[#FAFAF7] no-dots"
+      : "";
+const pad = spacing === "tight" ? "py-10 md:py-20" : "py-14 md:py-32";
+---
+
+<section class={`${bg} ${pad}`}>
+  <div class="container-page">
+    <slot />
+  </div>
+</section>

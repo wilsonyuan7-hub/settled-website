@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+---
+
+<Base
+  title="Terms — Settled"
+  description="Terms of service for the Settled marketing site and waitlist."
+  hideNavCta={true}
+>
+  <Section spacing="tight">
+    <div class="max-w-[760px]">
+      <p class="eyebrow">Terms</p>
+      <h1 class="h-display-lg mt-4">Marketing site terms.</h1>
+      <p class="text-[14px] text-[var(--color-muted-fg)] mt-3">These terms cover the Settled marketing website and waitlist. Product terms will be published with the product launch.</p>
+
+      <div class="mt-10 space-y-8 text-[15px] leading-relaxed">
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Waitlist</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">Joining the waitlist signals your interest in early access to Settled. It is not a contract or a guarantee that you will receive an invitation. We will email you with launch updates and an early-access link when one is available.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Communications</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">By joining the waitlist you consent to receive launch and product update emails from Settled. You can unsubscribe at any time using the link in any email or by emailing <a class="text-[var(--color-primary)] underline-offset-2 hover:underline" href="mailto:hello@settled.com.au">hello@settled.com.au</a>.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Site content</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">All copy, screenshots and design on this site are the property of Settled. Lender names are property of their respective owners and are listed for product compatibility purposes only.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Contact</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">For questions: <a class="text-[var(--color-primary)] underline-offset-2 hover:underline" href="mailto:hello@settled.com.au">hello@settled.com.au</a></p>
+        </section>
+      </div>
+    </div>
+  </Section>
+</Base>

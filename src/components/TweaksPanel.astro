@@ -1,0 +1,294 @@
+---
+// Brand accent tester. Twelve hand-picked accents.
+// Click a swatch -> swaps the four primary CSS variables on :root and saves
+// to localStorage under "settled:accent". Restored on page load via inline
+// script in Base.astro before first paint.
+
+const accents = [
+  { id: "sage",     name: "Sage",     primary: "#0F6E56", hover: "#0B5A46", soft: "#E6F1EC", ink: "#08493A" },
+  { id: "forest",   name: "Forest",   primary: "#1E5D3A", hover: "#174A2D", soft: "#E8F0E9", ink: "#11391F" },
+  { id: "teal",     name: "Teal",     primary: "#0E7C8A", hover: "#0A646F", soft: "#E1F0F2", ink: "#075661" },
+  { id: "ocean",    name: "Ocean",    primary: "#1F5FA8", hover: "#194D88", soft: "#E5EEF7", ink: "#143E6B" },
+  { id: "indigo",   name: "Indigo",   primary: "#3D3E97", hover: "#30317A", soft: "#EBEBF6", ink: "#27286B" },
+  { id: "plum",     name: "Plum",     primary: "#7A2D6F", hover: "#5F2356", soft: "#F1E5F0", ink: "#4A1A45" },
+  { id: "rose",     name: "Rose",     primary: "#A23254", hover: "#7E2440", soft: "#F4E2E8", ink: "#641A33" },
+  { id: "crimson",  name: "Crimson",  primary: "#A8311E", hover: "#822415", soft: "#F4E2DD", ink: "#691A0F" },
+  { id: "rust",     name: "Rust",     primary: "#A55321", hover: "#834217", soft: "#F4EAE0", ink: "#693410" },
+  { id: "mustard",  name: "Mustard",  primary: "#9F7416", hover: "#7C5912", soft: "#F4ECDA", ink: "#604309" },
+  { id: "olive",    name: "Olive",    primary: "#5B7427", hover: "#465A1E", soft: "#ECF0DD", ink: "#374818" },
+  { id: "slate",    name: "Slate",    primary: "#3D4F60", hover: "#2E3D4D", soft: "#E5EAEF", ink: "#23303C" },
+];
+
+const accentsJson = JSON.stringify(accents);
+---
+
+<aside id="tweaks-root" class="tweaks-root">
+  <button
+    type="button"
+    id="tweaks-toggle"
+    class="tweaks-fab"
+    aria-expanded="false"
+    aria-controls="tweaks-panel"
+    aria-label="Open brand tweaks"
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M8 2v2M8 12v2M2 8h2M12 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M3.6 12.4l1.4-1.4M11 5l1.4-1.4"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+    <span>Tweaks</span>
+  </button>
+
+  <div id="tweaks-panel" class="tweaks-panel" hidden>
+    <div class="tweaks-head">
+      <p class="tweaks-eyebrow">Brand accent</p>
+      <button type="button" id="tweaks-close" class="tweaks-close" aria-label="Close tweaks">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="tweaks-grid">
+      {accents.map((a) => (
+        <button
+          type="button"
+          class="tweaks-swatch"
+          data-accent={a.id}
+          aria-label={`Apply ${a.name}`}
+          title={a.name}
+        >
+          <span class="tweaks-chip" style={`background:${a.primary}`}></span>
+          <span class="tweaks-name">{a.name}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="tweaks-foot">
+      <button type="button" id="tweaks-reset" class="tweaks-reset">Reset to Sage</button>
+      <p class="tweaks-help">Saved to this browser only.</p>
+    </div>
+  </div>
+</aside>
+
+<style is:global>
+  .tweaks-root {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    font-family: var(--font-sans);
+  }
+  /* Hide entirely on mobile — desktop-only convenience */
+  @media (max-width: 767px) {
+    .tweaks-root { display: none !important; }
+  }
+
+  .tweaks-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 12px;
+    border-radius: 999px;
+    background: var(--color-foreground);
+    color: white;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 14px 38px -14px rgba(20, 30, 28, 0.4);
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .tweaks-fab:hover { background: var(--color-primary); transform: translateY(-1px); }
+  .tweaks-fab[aria-expanded="true"] { background: var(--color-primary); }
+
+  .tweaks-panel {
+    position: absolute;
+    right: 0;
+    bottom: 48px;
+    width: 320px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 30px 80px -30px rgba(20, 30, 28, 0.35),
+      0 8px 24px -8px rgba(20, 30, 28, 0.08);
+    animation: tweaks-fade-up 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes tweaks-fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tweaks-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .tweaks-eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-muted-fg);
+  }
+
+  .tweaks-close {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted-fg);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .tweaks-close:hover { background: var(--color-stone); color: var(--color-foreground); }
+
+  .tweaks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .tweaks-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 4px 8px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .tweaks-swatch:hover { background: var(--color-stone); }
+  .tweaks-swatch[data-active="true"] {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+  }
+
+  .tweaks-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .tweaks-name {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--color-foreground);
+    line-height: 1.1;
+  }
+
+  .tweaks-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tweaks-reset {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-strong);
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tweaks-reset:hover { background: var(--color-stone); }
+
+  .tweaks-help {
+    font-size: 10.5px;
+    color: var(--color-muted-fg);
+  }
+
+  @media (max-width: 540px) {
+    .tweaks-panel { width: calc(100vw - 32px); right: 0; }
+  }
+</style>
+
+<script is:inline define:vars={{ accentsJson }}>
+  (function () {
+    const ACCENTS = JSON.parse(accentsJson);
+    const KEY = "settled:accent";
+
+    function apply(accent) {
+      const root = document.documentElement;
+      root.style.setProperty("--color-primary", accent.primary);
+      root.style.setProperty("--color-primary-hover", accent.hover);
+      root.style.setProperty("--color-primary-soft", accent.soft);
+      root.style.setProperty("--color-primary-ink", accent.ink);
+      root.setAttribute("data-accent", accent.id);
+    }
+
+    function markActive(id) {
+      document.querySelectorAll(".tweaks-swatch").forEach((el) => {
+        el.removeAttribute("data-active");
+        if (el.getAttribute("data-accent") === id) el.setAttribute("data-active", "true");
+      });
+    }
+
+    // Restore saved on first interaction (Base.astro inline script handles
+    // pre-paint application). Make sure swatch active state is right.
+    const savedId = (function () {
+      try { return localStorage.getItem(KEY); } catch (_) { return null; }
+    })();
+    if (savedId) markActive(savedId); else markActive("sage");
+
+    const toggle = document.getElementById("tweaks-toggle");
+    const panel = document.getElementById("tweaks-panel");
+    const close = document.getElementById("tweaks-close");
+    const reset = document.getElementById("tweaks-reset");
+
+    function open() {
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    function shut() {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", () => (panel.hidden ? open() : shut()));
+    close.addEventListener("click", shut);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) shut();
+    });
+
+    document.querySelectorAll(".tweaks-swatch").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-accent");
+        const accent = ACCENTS.find((a) => a.id === id);
+        if (!accent) return;
+        apply(accent);
+        markActive(id);
+        try { localStorage.setItem(KEY, id); } catch (_) {}
+      });
+    });
+
+    reset.addEventListener("click", () => {
+      const sage = ACCENTS[0];
+      apply(sage);
+      markActive(sage.id);
+      try { localStorage.removeItem(KEY); } catch (_) {}
+    });
+  })();
+</script>

@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+import BrowserFrame from "../../components/BrowserFrame.astro";
+import PipelineMock from "../../components/PipelineMock.astro";
+
+const stages = [
+  { n: "Leads", d: "Auto-deduped, auto-attributed.", icon: "list" },
+  { n: "Qualified", d: "Intake agent gathers the docs.", icon: "filter" },
+  { n: "Fact find", d: "Mobile-first. Auto-saves every keystroke.", icon: "edit" },
+  { n: "Lender match", d: "Policy, servicing, price — all panels.", icon: "switch" },
+  { n: "Submitted", d: "Packed, BID drafted, tracked.", icon: "send" },
+  { n: "Conditional", d: "Conditions tracked, settlement booked.", icon: "check-circle" },
+  { n: "Settling", d: "Settlement-day comms ready.", icon: "home" },
+  { n: "Settled", d: "Rolls into back book. Refi watch on.", icon: "shield" },
+];
+---
+
+<Base
+  title="Pipeline — Settled"
+  description="Leads, deals, clients, discharged — one calm, fast pipeline built for Australian mortgage brokers."
+>
+  <PageHero
+    eyebrow="Pipeline"
+    title="Every deal you've ever touched.<br/>One quiet, fast pipeline."
+    sub="Drag a deal across the stages of an Australian home loan — enquiry to settled to back-book — without leaving the window."
+    source="page-pipeline"
+    kitten={{
+      src: "/mascot/kitten-curious.png",
+      width: 643,
+      height: 870,
+      style: "right: 56px; bottom: 24px; width: 200px; height: auto; transform-origin: bottom center; animation-delay: 0.6s;",
+    }}
+  />
+
+  <Section spacing="tight">
+    <div class="card-flat overflow-hidden">
+      <BrowserFrame title="Pipeline" url="app.settled.com.au/pipeline">
+        <PipelineMock />
+      </BrowserFrame>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid lg:grid-cols-[1fr_1.4fr] gap-6 lg:gap-14 items-start">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow">8 stages</p>
+        <h2 class="h-display-lg mt-3 lg:mt-4">Mapped to how AU loans actually move.</h2>
+        <p class="text-[16px] text-[var(--color-muted-fg)] mt-4 lg:mt-5 leading-relaxed">
+          The real stages of an AU home loan.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        {stages.map((s, i) => (
+          <div class="card-flat p-4 lg:p-5">
+            <div class="flex items-center gap-2 lg:gap-3">
+              <span class="text-[11px] font-semibold text-[var(--color-primary)] tabular tracking-[0.1em]">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="text-[15px] lg:text-[16px]" style="font-family: var(--font-display);">{s.n}</h3>
+            </div>
+            <p class="text-[12.5px] lg:text-[13px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+              {s.d}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="lg:hidden flex justify-end mt-4 pr-2">
+      <img
+        src="/mascot/kitten-purring.png"
+        alt=""
+        aria-hidden="true"
+        width="943"
+        height="486"
+        class="kitten-bob pointer-events-none select-none"
+        style="width: 90px; height: auto; transform-origin: bottom center; animation-delay: 1s; opacity: 0.92;"
+      />
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="stripe"
+    source="pipeline-mid"
+    heading="Want to see your real pipeline on Settled?"
+    sub="Send us a CSV of your deals and we'll load them in for your walkthrough."
+    cta="Get early access"
+  />
+
+  <Section>
+    <div class="grid md:grid-cols-3 gap-4">
+      {[
+        { t: "Drag, don't click-through-three-screens", d: "One drag. Status, comms, tasks follow.", icon: '<path d="M5 12h14"/><polyline points="12,5 19,12 12,19"/>' },
+        { t: "Filter by what needs you next", d: "Saved views for what needs you today.", icon: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>' },
+        { t: "Bulk-import your existing book", d: "CSV in. We map the columns.", icon: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/>' },
+      ].map(f => (
+        <div class="card-flat p-6">
+          <span class="inline-flex w-10 h-10 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary)] mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon}/>
+          </span>
+          <h3 class="text-[16.5px]" style="font-family: var(--font-display);">{f.t}</h3>
+          <p class="text-[14px] text-[var(--color-muted-fg)] mt-2 leading-relaxed">
+            {f.d}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <EmailCapture
+    variant="block"
+    source="pipeline-block"
+    heading="Be one of the first 100 brokers on Settled."
+    sub="We're letting brokers in slowly. Drop your email — we'll be in touch with a personal walkthrough."
+    cta="Join the waitlist"
+  />
+</Base>

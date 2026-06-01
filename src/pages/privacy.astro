@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+---
+
+<Base
+  title="Privacy — Settled"
+  description="How Settled handles your information and your clients' information."
+  hideNavCta={true}
+>
+  <Section spacing="tight">
+    <div class="max-w-[760px]">
+      <p class="eyebrow">Privacy</p>
+      <h1 class="h-display-lg mt-4">Privacy policy.</h1>
+      <p class="text-[14px] text-[var(--color-muted-fg)] mt-3">Effective from the date Settled launches publicly. This is a living document — we publish updates here whenever we change anything material.</p>
+
+      <div class="mt-10 space-y-8 text-[15px] leading-relaxed">
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">What we collect</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">When you join the waitlist or use Settled, we collect: your email, your account information (name, brokerage, phone), the deal and client data you put into the product, and standard server logs (IP, user-agent, request paths) for security and abuse prevention.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Where it lives</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">All customer data is stored in Sydney, Australia (AWS ap-southeast-2). It is encrypted at rest and in transit. We do not export customer data outside Australia for any purpose.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">AI providers</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">Settled's agents are powered by third-party large language models. Our contracts with these providers ensure your data is not retained, not used to train models, and not shared with other customers. We can provide the relevant DPA on request.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Your rights</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">You can access, correct, export, or delete your data at any time. Email <a class="text-[var(--color-primary)] underline-offset-2 hover:underline" href="mailto:privacy@settled.com.au">privacy@settled.com.au</a> and we will respond within 5 business days.</p>
+        </section>
+        <section>
+          <h2 class="text-[20px]" style="font-family: var(--font-display);">Contact</h2>
+          <p class="text-[var(--color-muted-fg)] mt-3">For privacy questions or concerns: <a class="text-[var(--color-primary)] underline-offset-2 hover:underline" href="mailto:privacy@settled.com.au">privacy@settled.com.au</a></p>
+        </section>
+      </div>
+    </div>
+  </Section>
+</Base>

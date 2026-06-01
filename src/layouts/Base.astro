@@ -1,0 +1,88 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import TweaksPanel from "../components/TweaksPanel.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  hideNavCta?: boolean;
+}
+
+const {
+  title = "Settled — the modern CRM for Australian mortgage brokers",
+  description = "Run your broking practice from one calm, fast workspace. Pipeline, lender matching, AI agents that draft client comms, compliance — built for Australia.",
+  ogImage = "/og-default.png",
+  hideNavCta = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FAFAF7" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    {/* Restore saved accent before first paint (no FOUC) */}
+    <script is:inline>
+      (function () {
+        try {
+          var id = localStorage.getItem("settled:accent");
+          if (!id || id === "sage") return;
+          var ACCENTS = {
+            forest:  ["#1E5D3A", "#174A2D", "#E8F0E9", "#11391F"],
+            teal:    ["#0E7C8A", "#0A646F", "#E1F0F2", "#075661"],
+            ocean:   ["#1F5FA8", "#194D88", "#E5EEF7", "#143E6B"],
+            indigo:  ["#3D3E97", "#30317A", "#EBEBF6", "#27286B"],
+            plum:    ["#7A2D6F", "#5F2356", "#F1E5F0", "#4A1A45"],
+            rose:    ["#A23254", "#7E2440", "#F4E2E8", "#641A33"],
+            crimson: ["#A8311E", "#822415", "#F4E2DD", "#691A0F"],
+            rust:    ["#A55321", "#834217", "#F4EAE0", "#693410"],
+            mustard: ["#9F7416", "#7C5912", "#F4ECDA", "#604309"],
+            olive:   ["#5B7427", "#465A1E", "#ECF0DD", "#374818"],
+            slate:   ["#3D4F60", "#2E3D4D", "#E5EAEF", "#23303C"],
+          };
+          var a = ACCENTS[id];
+          if (!a) return;
+          var r = document.documentElement.style;
+          r.setProperty("--color-primary", a[0]);
+          r.setProperty("--color-primary-hover", a[1]);
+          r.setProperty("--color-primary-soft", a[2]);
+          r.setProperty("--color-primary-ink", a[3]);
+          document.documentElement.setAttribute("data-accent", id);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <Nav hideCta={hideNavCta} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <TweaksPanel />
+  </body>
+</html>
